@@ -4,10 +4,10 @@ using System.Drawing;
 
 namespace BlazorGraphs
 {
-    public class Bargram : IEnumerable<KeyValuePair<string, Bin>>, ILegend
+    public class Bargram : IEnumerable<Bar>, ILegend
     {
-        private List<KeyValuePair<string, Bin>> bars;
-        internal NumericAxis BinAxis { get; private set; }
+        private List<Bar> bars;
+        internal CategoricAxis BinAxis { get; private set; }
         internal NumericAxis ValAxis { get; private set; }
         internal bool IsEmpty { get; private set; }
         public string Title { get; private set; }
@@ -17,9 +17,9 @@ namespace BlazorGraphs
 
         public Bargram(string title_y, Color color)
         {
-            bars = new List<KeyValuePair<string, Bin>>();
+            bars = new List<Bar>();
             ValAxis = new NumericAxis();
-            BinAxis = new NumericAxis();
+            BinAxis = new CategoricAxis();
             PrimaryColor = color;
             SecondaryColor = color;
             IsEmpty = true;
@@ -28,9 +28,9 @@ namespace BlazorGraphs
 
         public Bargram(string title_y, Color primary_color, Color secondary_color)
         {
-            bars = new List<KeyValuePair<string, Bin>>();
+            bars = new List<Bar>();
             ValAxis = new NumericAxis();
-            BinAxis = new NumericAxis();
+            BinAxis = new CategoricAxis();
             PrimaryColor = primary_color;
             SecondaryColor = secondary_color;
             IsEmpty = true;
@@ -40,7 +40,7 @@ namespace BlazorGraphs
         public void Clear()
         {
             bars.Clear();
-            BinAxis = new NumericAxis();
+            BinAxis = new CategoricAxis();
             ValAxis = new NumericAxis();
             IsEmpty = true;
         }
@@ -49,27 +49,25 @@ namespace BlazorGraphs
         {
             ExceptionUtils.ThrowIfInvalid(bar);
             IsEmpty = false;
-
-            Bin bin = new Bin()
-            {
-                Min = 2 * bars.Count + 1,
-                Max = 2 * (bars.Count + 1),
-                Value = bar.Value
-            };
-            bars.Add(KeyValuePair.Create(bar.Label, bin));
-            BinAxis.Include(0);
-            BinAxis.Include(bin.Max + 1);
+            bars.Add(bar);
             ValAxis.Include(0);
-            ValAxis.Include(bin.Value);
+            ValAxis.Include(bar.Value);
+            BinAxis.Include(bar.Label);
         }
 
         public void AddRange(IEnumerable<Bar> collection)
         {
             foreach (Bar bar in collection)
-                Add(bar);
+                ExceptionUtils.ThrowIfInvalid(bar);
+            
+            ValAxis.Include(0);
+            ValAxis.Include(Interval.From(collection.Select(b => b.Value).ToArray()));
+            BinAxis.IncludeMany(collection.Select(b => b.Label).ToArray());
+            bars.AddRange(collection);
+            IsEmpty = false;
         }
 
-        public IEnumerator<KeyValuePair<string, Bin>> GetEnumerator()
+        public IEnumerator<Bar> GetEnumerator()
         {
             return bars.GetEnumerator();
         }

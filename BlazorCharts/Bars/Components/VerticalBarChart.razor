@@ -18,52 +18,51 @@
     }
     else
     {
+        int bar_index = 0;
         int originV = LayoutAxisY.StartingPoint.Y + (int)(Model.ValAxis.Origin * LayoutAxisY.Amplitude);
 
-        foreach (KeyValuePair<string, Bin> kvp in Model)
+        foreach (Bar bar in Model)
         {
-            string label = kvp.Key;
-            Bin bin = kvp.Value;
-
-            @if (bin.Value < 0)
+            bar_index++;
+            @if (bar.Value < 0)
             {
-                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bin.Min - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
+                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
                       y="@originV"
                       rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
-                      width="@((int)((bin.Max - bin.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
-                      height="@((int)(bin.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
+                      width="@((int)(LayoutAxisX.Amplitude / Model.BinAxis.Size / 2))"
+                      height="@((int)(bar.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
                       fill="@(Model.SecondaryColor.ToHex())"
                       stroke="@(Model.SecondaryColor.ToHex())"
                       class="scale-down"
                       fill-opacity="0.6"
                       stroke-width="1px"
                       vector-effect="non-scaling-stroke"
-                      @onclick="async () => await OnClick.InvokeAsync(new Bar(label, bin.Value))"
-                      @onpointerenter="() => OnBarEnter(new Bar(label, bin.Value))"
+                      @onclick="async () => await OnClick.InvokeAsync(bar)"
+                      @onpointerenter="() => OnBarEnter(bar)"
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
-                @LayoutLabelsTop.At(LayoutAxisX.StartingPoint.X + (int)(((bin.Max + bin.Min) / 2 - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(label);
+                @LayoutLabelsTop.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
             }
             else
             {
-                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bin.Min - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
-                      y="@(originV + (int)(bin.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
+                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
+                      y="@(originV + (int)(bar.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
                       rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
-                      width="@((int)((bin.Max - bin.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
-                      height="@((int)(-bin.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
+                      width="@((int)(LayoutAxisX.Amplitude / Model.BinAxis.Size / 2))"
+                      height="@((int)(-bar.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
                       fill="@(Model.PrimaryColor.ToHex())"
                       stroke="@(Model.PrimaryColor.ToHex())"
                       class="scale-up"
                       fill-opacity="0.6"
                       stroke-width="1px"
                       vector-effect="non-scaling-stroke"
-                      @onclick="async () => await OnClick.InvokeAsync(new Bar(label, bin.Value))"
-                      @onpointerenter="() => OnBarEnter(new Bar(label, bin.Value))"
+                      @onclick="async () => await OnClick.InvokeAsync(bar)"
+                      @onpointerenter="() => OnBarEnter(bar)"
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
-                @LayoutLabelsBottom.At(LayoutAxisX.StartingPoint.X + (int)(((bin.Max + bin.Min) / 2 - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(label);
+                @LayoutLabelsBottom.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
             }
         }
         @LayoutAxisY.Render(Model.ValAxis);

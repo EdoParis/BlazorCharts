@@ -17,12 +17,17 @@
             if (min > max)
                 throw new ArgumentOutOfRangeException("min must be lower or equal than max");
 
-            Min = Math.Floor(min);
-            Max = Math.Ceiling(max);
+            Min = min;
+            Max = max;
             Size = Max - Min;
         }
 
-        public static Interval From(IEnumerable<double> values)
+        public static Interval Merge(Interval interval1, Interval interval2)
+        {
+            return From([interval1.Min, interval2.Min, interval1.Max, interval2.Max]);
+        }
+
+        public static Interval From(double[] values)
         {
             double? min = null;
             double? max = null;

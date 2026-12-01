@@ -109,7 +109,7 @@ namespace BlazorGraphs.Core
 
         public abstract AxisLayout To(int ending_point);
 
-        public abstract RenderFragment Render(NumericAxis axis);
+        public abstract RenderFragment Render(AxisBase axis);
 
         public class Horizontal : AxisLayout
         {
@@ -150,7 +150,7 @@ namespace BlazorGraphs.Core
                 return this;
             }
 
-            public override RenderFragment Render(NumericAxis axis)
+            public override RenderFragment Render(AxisBase axis)
             {
                 int sequence = 0;
                 return builder =>
@@ -240,7 +240,7 @@ namespace BlazorGraphs.Core
                 return this;
             }
 
-            public override RenderFragment Render(NumericAxis axis)
+            public override RenderFragment Render(AxisBase axis)
             {
                 int sequence = 0;
                 return builder =>
@@ -360,7 +360,7 @@ namespace BlazorGraphs.Core
                 return this;
             }
 
-            public override RenderFragment Render(NumericAxis axis)
+            public override RenderFragment Render(AxisBase axis)
             {
                 int sequence = 0;
                 return builder =>

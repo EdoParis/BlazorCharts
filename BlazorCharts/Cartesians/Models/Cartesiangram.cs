@@ -43,8 +43,8 @@ namespace BlazorGraphs
             serie.AddRange(points);
             if (!serie.IsEmpty)
             {
-                AxisX.Include(Interval.From(serie.Data.Select(p => p.X)));
-                AxisY.Include(Interval.From(serie.Data.Select(p => p.Y)));
+                AxisX.Include(Interval.From(serie.Data.Select(p => p.X).ToArray()));
+                AxisY.Include(Interval.From(serie.Data.Select(p => p.Y).ToArray()));
                 IsEmpty = false;
             }
             series.Add(serie);

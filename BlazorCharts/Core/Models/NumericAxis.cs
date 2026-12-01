@@ -1,28 +1,21 @@
 ﻿namespace BlazorGraphs.Core
 {
-    internal class NumericAxis
+    internal class NumericAxis : AxisBase
     {
-        private Interval range;
         private int multiple;
         private bool is_default;
-
-        public double Min { get => range.Min; }
-        public double Max { get => range.Max; }
-        public double Size { get => range.Size; }
-        public double Origin { get; private set; }
 
         public NumericAxis()
         {
             range = default;
-            multiple = 5;
             is_default = true;
+            multiple = 5;
         }
 
         public NumericAxis(Interval interval) : this()
         {
             range = interval;
             is_default = false;
-            Origin = -range.Min / range.Size;
         }
 
         public bool Contains(double value)
@@ -45,7 +38,6 @@
                                      Math.Max(range.Max, value));
             }
             is_default = false;
-            Origin = -range.Min / range.Size;
         }
 
         public void Include(Interval r)
@@ -54,14 +46,12 @@
                 range = r;
             else
             {
-                range = new Interval(Math.Min(range.Min, r.Min), 
-                                     Math.Max(range.Max, r.Max));
+                range = Interval.Merge(range, r);
             }
             is_default = false;
-            Origin = -range.Min / range.Size;
         }
 
-        public IEnumerable<Tick> Ticks()
+        public override IEnumerable<Tick> Ticks()
         {
             List<Tick> ticks = new List<Tick>();
 

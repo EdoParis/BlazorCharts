@@ -14,6 +14,7 @@ namespace WebApp.Pages.Layout
             Random random = new Random();
             double amplitude = Math.Round(50 * (2 * random.NextDouble() - 1));
             histogram = new Histogram("Axis-X", "Axis-Y", Color.RoyalBlue, Color.Orange);
+            histogram.Threshold = 0;
 
             for (int i = 0; i < 15; i++)
             {

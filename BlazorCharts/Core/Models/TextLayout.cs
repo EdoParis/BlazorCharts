@@ -18,7 +18,7 @@ namespace BlazorGraphs.Core
         public static VerticalTop VerticalTopLayout() => new VerticalTop();
         public static VerticalBottom VerticalBottomLayout() => new VerticalBottom();
 
-        public TextLayout Small() => WithSize(20);
+        public TextLayout Small() => WithSize(30);
         public TextLayout Medium() => WithSize(40);
         public TextLayout Large() => WithSize(100);
         public TextLayout WithSize(int size)

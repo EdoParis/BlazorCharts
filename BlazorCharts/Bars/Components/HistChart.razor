@@ -30,8 +30,8 @@
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       width="@((int)((bin.Max - bin.Min) * LayoutAxisX.Amplitude / Model.AxisX.Size))"
                       height="@((int)(bin.Value * LayoutAxisY.Amplitude / Model.AxisY.Size))"
-                      fill="@(Model.SecondaryColor.ToHex())"
-                      stroke="@(Model.SecondaryColor.ToHex())"
+                      stroke="@(bin.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
+                      fill="@(bin.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
                       class="scale-down"
                       fill-opacity="0.6"
                       stroke-width="1px"
@@ -49,8 +49,8 @@
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       width="@((int)((bin.Max - bin.Min) * LayoutAxisX.Amplitude / Model.AxisX.Size))"
                       height="@((int)(-bin.Value * LayoutAxisY.Amplitude / Model.AxisY.Size))"
-                      fill="@(Model.PrimaryColor.ToHex())"
-                      stroke="@(Model.PrimaryColor.ToHex())"
+                      stroke="@(bin.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
+                      fill="@(bin.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
                       class="scale-up"
                       fill-opacity="0.6"
                       stroke-width="1px"
@@ -60,6 +60,27 @@
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
             }
+        }
+
+        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.AxisY.Contains(Model.Threshold.Value))
+        {
+            int threshold_position = (int)(originV + Model.Threshold.Value * LayoutAxisY.Amplitude / Model.AxisY.Size);
+
+            <g class="fade-in"
+               @key="@Model.Threshold">
+                <line x1="@LayoutAxisX.StartingPoint.X"
+                      x2="@(LayoutAxisX.EndingPoint.X - LayoutThresholdLabel.Size)"
+                      y1="@threshold_position"
+                      y2="@threshold_position"
+                      stroke="@Theme.AxisColorString()"
+                      stroke-width="1px"
+                      stroke-dasharray="10"
+                      vector-effect="non-scaling-stroke"
+                      class="fade-in"
+                      @key="@Model.Threshold">
+                </line>
+                @LayoutThresholdLabel.At(LayoutAxisX.EndingPoint.X, threshold_position).Render(Model.Threshold.Value);
+            </g>
         }
 
         if (originV == LayoutView.Padding)
@@ -74,6 +95,20 @@
             @LayoutTitleY.At(LayoutView.Padding / 2, LayoutView.Padding / 2).Render(Model.TitleY);
             @LayoutTitleX.At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 4).Render(Model.TitleX);
             @LayoutAxisX.TicksInternal().At(originV).WithStartTick().Render(Model.AxisX);
+            @LayoutAxisY.Render(Model.AxisY);
+        }
+        else if (Model.Threshold > 0)
+        {
+            @LayoutTitleY.At(LayoutView.Padding / 2, LayoutView.Padding / 2).Render(Model.TitleY);
+            @LayoutTitleX.At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 2).Render(Model.TitleX);
+            @LayoutAxisX.FullExternal().At(originV).WithoutStartTick().Render(Model.AxisX);
+            @LayoutAxisY.Render(Model.AxisY);
+        }
+        else if (Model.Threshold < 0)
+        {
+            @LayoutTitleY.At(LayoutView.Padding / 2, LayoutView.Padding / 2).Render(Model.TitleY);
+            @LayoutTitleX.At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 2).Render(Model.TitleX);
+            @LayoutAxisX.FullInternal().At(originV).WithoutStartTick().Render(Model.AxisX);
             @LayoutAxisY.Render(Model.AxisY);
         }
         else if (Model.AxisY.Size / 2 > -Model.AxisY.Min)

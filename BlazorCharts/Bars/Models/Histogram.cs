@@ -9,12 +9,13 @@ namespace BlazorGraphs
         private List<Bin> bins;
         internal NumericAxis AxisX { get; private set; }
         internal NumericAxis AxisY { get; private set; }
-        internal bool IsEmpty { get; private set; }
+        internal Boolean IsEmpty { get; private set; }
         public Color PrimaryColor { get; set; }
         public Color SecondaryColor { get; set; }
-        public string TitleX { get; private set; }
-        public string TitleY { get; private set; }
-        public int BinsCount { get => bins?.Count ?? default; }
+        public Double? Threshold { get; set; }
+        public String TitleX { get; set; }
+        public String TitleY { get; set; }
+        public Int32 BinsCount { get => bins?.Count ?? default; }
 
         public Histogram(string title_x, string title_y, Color color)
         {
@@ -26,6 +27,7 @@ namespace BlazorGraphs
             TitleX = title_x;
             TitleY = title_y;
             IsEmpty = true;
+            Threshold = null;
         }
 
         public Histogram(string title_x, string title_y, Color primary_color, Color secondary_color)
@@ -38,6 +40,7 @@ namespace BlazorGraphs
             TitleX = title_x;
             TitleY = title_y;
             IsEmpty = true;
+            Threshold = null;
         }
 
         public void Clear()
@@ -77,25 +80,25 @@ namespace BlazorGraphs
 
         public IEnumerable<LegendItem> ToLegend()
         {
-            if (PrimaryColor == SecondaryColor)
+            if (Threshold.HasValue)
             {
-                return [new LegendItem() 
+                return [new LegendItem()
                 {
-                    Text = TitleY,
+                    Text = $"{TitleY} ≥ {Threshold}",
                     Color = PrimaryColor
+                },
+                new LegendItem()
+                {
+                    Text = $"{TitleY} < {Threshold}",
+                    Color = SecondaryColor
                 }];
             }
             else
             {
-                return [new LegendItem() 
+                return [new LegendItem()
                 {
-                    Text = $"{TitleY} ≥ 0",
+                    Text = TitleY,
                     Color = PrimaryColor
-                }, 
-                new LegendItem()
-                {
-                    Text = $"{TitleY} < 0",
-                    Color = SecondaryColor
                 }];
             }
         }

@@ -53,27 +53,5 @@ namespace WebApp.Pages.Charts
         {
             Console.WriteLine($"Clicked bin with value: {bin.Value}");
         }
-
-        private void OnThresholdChanged(ChangeEventArgs e)
-        {
-            if (model1 is null)
-                return;
-
-            if (double.TryParse(e?.Value?.ToString(), out double new_value))
-            {
-                model1.Threshold = new_value;
-            }
-        }
-
-        private void OnThresholdSwitch(EventArgs e)
-        {
-            if (model1 is null)
-                return;
-
-            if (model1.Threshold.HasValue)
-                model1.Threshold = null;
-            else
-                model1.Threshold = 0;
-        }
     }
 }

@@ -76,6 +76,8 @@
                             <option value="@AspectRatios.Extralarge">@nameof(AspectRatios.Extralarge)</option>
                         </select>
                     </div>
+                    <div class="col-6 col-form-label">Threshold</div>
+                    <div class="col-6"><InputNumber class="form-control" @bind-Value="model1.Threshold" placeholder="Disabled"></InputNumber></div>
                     <div class="col-6 col-form-label">Primary color</div>
                     <div class="col-6"><input type="color" class="form-control form-control-color w-100" value="@(model1.PrimaryColor.ToHex())" @onchange="@((e) => model1.PrimaryColor = ColorTranslator.FromHtml(e?.Value?.ToString()))" /></div>
                     <div class="col-6 col-form-label">Secondary color</div>

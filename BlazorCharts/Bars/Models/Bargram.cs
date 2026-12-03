@@ -9,32 +9,35 @@ namespace BlazorGraphs
         private List<Bar> bars;
         internal CategoricAxis BinAxis { get; private set; }
         internal NumericAxis ValAxis { get; private set; }
-        internal bool IsEmpty { get; private set; }
-        public string Title { get; private set; }
+        internal Boolean IsEmpty { get; private set; }
+        public String Title { get; set; }
+        public Double? Threshold { get; set; }
         public Color PrimaryColor { get; set; }
         public Color SecondaryColor { get; set; }
-        public int BarsCount { get => bars?.Count ?? default; }
+        public Int32 BarsCount { get => bars?.Count ?? default; }
 
-        public Bargram(string title_y, Color color)
+        public Bargram(string title, Color color)
         {
             bars = new List<Bar>();
             ValAxis = new NumericAxis();
             BinAxis = new CategoricAxis();
             PrimaryColor = color;
             SecondaryColor = color;
+            Threshold = null;
             IsEmpty = true;
-            Title = title_y;
+            Title = title;
         }
 
-        public Bargram(string title_y, Color primary_color, Color secondary_color)
+        public Bargram(string title, Color primary_color, Color secondary_color)
         {
             bars = new List<Bar>();
             ValAxis = new NumericAxis();
             BinAxis = new CategoricAxis();
             PrimaryColor = primary_color;
             SecondaryColor = secondary_color;
+            Threshold = null;
             IsEmpty = true;
-            Title = title_y;
+            Title = title;
         }
 
         public void Clear()
@@ -79,25 +82,25 @@ namespace BlazorGraphs
 
         public IEnumerable<LegendItem> ToLegend()
         {
-            if (PrimaryColor == SecondaryColor)
+            if (Threshold.HasValue)
             {
                 return [new LegendItem()
                 {
-                    Text = Title,
+                    Text = $"{Title} ≥ {Threshold}",
                     Color = PrimaryColor
+                },
+                new LegendItem()
+                {
+                    Text = $"{Title} < {Threshold}",
+                    Color = SecondaryColor
                 }];
             }
             else
             {
                 return [new LegendItem()
                 {
-                    Text = $"{Title} ≥ 0",
+                    Text = Title,
                     Color = PrimaryColor
-                },
-                new LegendItem()
-                {
-                    Text = $"{Title} < 0",
-                    Color = SecondaryColor
                 }];
             }
         }

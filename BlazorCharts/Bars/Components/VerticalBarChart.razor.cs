@@ -15,6 +15,7 @@ namespace BlazorGraphs.Components
         private TextLayout LayoutTitle;
         private TextLayout LayoutLabelsTop;
         private TextLayout LayoutLabelsBottom;
+        private TextLayout LayoutThresholdLabel;
         private TooltipLayout LayoutTooltip;
 
         protected override void OnParametersSet()
@@ -25,6 +26,7 @@ namespace BlazorGraphs.Components
             LayoutTitle.WithTheme(Theme);
             LayoutLabelsTop.WithTheme(Theme);
             LayoutLabelsBottom.WithTheme(Theme);
+            LayoutThresholdLabel.WithTheme(Theme);
         }
 
         protected override void OnInitialized()
@@ -51,6 +53,7 @@ namespace BlazorGraphs.Components
 
             LayoutLabelsTop = TextLayout.VerticalTopLayout().Medium().WithTheme(Theme);
             LayoutLabelsBottom = TextLayout.VerticalBottomLayout().Medium().WithTheme(Theme);
+            LayoutThresholdLabel = TextLayout.MiddleLayout().Small().WithTheme(Theme);
         }
 
         private void OnBarEnter(Bar bar)
@@ -58,7 +61,7 @@ namespace BlazorGraphs.Components
             LayoutTooltip.WithMarker(new Marker()
             {
                 Symbol = Theme.Markers.Series,
-                Color = bar.Value < 0 ? Model.SecondaryColor : Model.PrimaryColor
+                Color = bar.Value < Model.Threshold ? Model.SecondaryColor : Model.PrimaryColor
             })
             .WithTitle(bar.Label)
             .WithLabel(bar.Value.ToString("0.0#"))

@@ -32,8 +32,8 @@
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       height="@((int)(-LayoutAxisY.Amplitude / Model.BinAxis.Size / 2))"
                       width="@((int)(bar.Value * LayoutAxisX.Amplitude / Model.ValAxis.Size))"
-                      fill="@(Model.PrimaryColor.ToHex())"
-                      stroke="@(Model.PrimaryColor.ToHex())"
+                      stroke="@(bar.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
+                      fill="@(bar.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
                       class="extend-right"
                       fill-opacity="0.6"
                       stroke-width="1px"
@@ -52,8 +52,8 @@
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       height="@((int)(-LayoutAxisY.Amplitude / Model.BinAxis.Size / 2))"
                       width="@((int)(-bar.Value * LayoutAxisX.Amplitude / Model.ValAxis.Size))"
-                      fill="@(Model.SecondaryColor.ToHex())"
-                      stroke="@(Model.SecondaryColor.ToHex())"
+                      stroke="@(bar.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
+                      fill="@(bar.Value < Model.Threshold ? Model.SecondaryColor.ToHex() : Model.PrimaryColor.ToHex())"
                       class="extend-left"
                       fill-opacity="0.6"
                       stroke-width="1px"
@@ -65,6 +65,28 @@
                 @LayoutLabelsStart.At(originH, (int)(LayoutAxisY.StartingPoint.Y + (bar_index - Model.BinAxis.Min) * LayoutAxisY.Amplitude / Model.BinAxis.Size)).Render(bar.Label);
             }
         }
+
+        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.ValAxis.Contains(Model.Threshold.Value))
+        {
+            int threshold_position = (int)(originH + Model.Threshold.Value * LayoutAxisX.Amplitude / Model.ValAxis.Size);
+
+            <g class="fade-in"
+               @key="@Model.Threshold">
+                <line x1="@threshold_position"
+                      x2="@threshold_position"
+                      y1="@LayoutAxisY.StartingPoint.Y"
+                      y2="@(LayoutAxisY.EndingPoint.Y + LayoutThresholdLabel.Size)"
+                      stroke="@Theme.AxisColorString()"
+                      stroke-width="1px"
+                      stroke-dasharray="10"
+                      vector-effect="non-scaling-stroke"
+                      class="fade-in"
+                      @key="@Model.Threshold">
+                </line>
+                @LayoutThresholdLabel.At(threshold_position, LayoutAxisY.EndingPoint.Y).Render(Model.Threshold.Value);
+            </g>
+        }
+
         @LayoutTitle.Render(Model.Title);
         @LayoutAxisX.Render(Model.ValAxis);
         @LayoutAxisY.At(originH).Render(Model.BinAxis);

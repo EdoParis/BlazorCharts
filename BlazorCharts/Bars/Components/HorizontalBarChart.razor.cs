@@ -15,6 +15,7 @@ namespace BlazorGraphs.Components
         private TextLayout LayoutTitle;
         private TextLayout LayoutLabelsStart;
         private TextLayout LayoutLabelsEnd;
+        private TextLayout LayoutThresholdLabel;
         private TooltipLayout LayoutTooltip;
 
         protected override void OnParametersSet()
@@ -23,6 +24,7 @@ namespace BlazorGraphs.Components
             LayoutAxisY.WithTheme(Theme).From(LayoutView.Height - LayoutView.Padding).To(LayoutView.Padding);
             LayoutAxisX.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Width - LayoutView.Padding).At(LayoutView.Height - LayoutView.Padding); ;
             LayoutTitle.WithTheme(Theme).At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 4);
+            LayoutThresholdLabel.WithTheme(Theme);
             LayoutLabelsStart.WithTheme(Theme);
             LayoutLabelsEnd.WithTheme(Theme);
         }
@@ -50,13 +52,9 @@ namespace BlazorGraphs.Components
                                     .WithTheme(Theme)
                                     .At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 4);
 
-            LayoutLabelsEnd = TextLayout.EndLayout()
-                                        .WithTheme(Theme)
-                                        .Medium();
-
-            LayoutLabelsStart = TextLayout.StartLayout()
-                                          .WithTheme(Theme)
-                                          .Medium();
+            LayoutLabelsEnd = TextLayout.EndLayout().Medium().WithTheme(Theme);
+            LayoutLabelsStart = TextLayout.StartLayout().Medium().WithTheme(Theme);
+            LayoutThresholdLabel = TextLayout.MiddleLayout().Small().WithTheme(Theme);
         }
 
         private void OnBarEnter(Bar bar)
@@ -64,7 +62,7 @@ namespace BlazorGraphs.Components
             LayoutTooltip.WithMarker(new Marker()
             {
                 Symbol = Theme.Markers.Series,
-                Color = bar.Value < 0 ? Model.SecondaryColor : Model.PrimaryColor
+                Color = bar.Value < Model.Threshold ? Model.SecondaryColor : Model.PrimaryColor
             })
             .WithTitle(bar.Label)
             .WithLabel(bar.Value.ToString("0.0#"))

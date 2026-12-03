@@ -20,6 +20,24 @@
     {
         int originV = LayoutAxisY.StartingPoint.Y + (int)(Model.AxisY.Origin * LayoutAxisY.Amplitude);
 
+        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.AxisY.Contains(Model.Threshold.Value))
+        {
+            int threshold_position = (int)(originV + Model.Threshold.Value * LayoutAxisY.Amplitude / Model.AxisY.Size);
+
+            <line x1="@LayoutAxisX.StartingPoint.X"
+                  x2="@LayoutAxisX.EndingPoint.X"
+                  y1="@threshold_position"
+                  y2="@threshold_position"
+                  stroke="@Theme.AxisColorString()"
+                  stroke-opacity="0.6"
+                  stroke-dasharray="5"
+                  stroke-width="1px"
+                  vector-effect="non-scaling-stroke"
+                  class="fade-in"
+                  @key="@Model.Threshold">
+            </line>
+        }
+
         foreach(Bin bin in Model)
         {
             @if (bin.Value < 0)
@@ -60,27 +78,6 @@
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
             }
-        }
-
-        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.AxisY.Contains(Model.Threshold.Value))
-        {
-            int threshold_position = (int)(originV + Model.Threshold.Value * LayoutAxisY.Amplitude / Model.AxisY.Size);
-
-            <g class="fade-in"
-               @key="@Model.Threshold">
-                <line x1="@LayoutAxisX.StartingPoint.X"
-                      x2="@(LayoutAxisX.EndingPoint.X - LayoutThresholdLabel.Size)"
-                      y1="@threshold_position"
-                      y2="@threshold_position"
-                      stroke="@Theme.AxisColorString()"
-                      stroke-width="1px"
-                      stroke-dasharray="10"
-                      vector-effect="non-scaling-stroke"
-                      class="fade-in"
-                      @key="@Model.Threshold">
-                </line>
-                @LayoutThresholdLabel.At(LayoutAxisX.EndingPoint.X, threshold_position).Render(Model.Threshold.Value);
-            </g>
         }
 
         if (originV == LayoutView.Padding)

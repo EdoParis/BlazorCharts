@@ -14,7 +14,6 @@ namespace BlazorGraphs.Components
         private AxisLayout LayoutAxisX;
         private TextLayout LayoutTitleY;
         private TextLayout LayoutTitleX;
-        private TextLayout LayoutThresholdLabel;
         private TooltipLayout LayoutTooltip;
 
         protected override void OnParametersSet()
@@ -22,7 +21,6 @@ namespace BlazorGraphs.Components
             LayoutView.WithAspectRatio(AspectRatio);
             LayoutAxisX.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Width - LayoutView.Padding);
             LayoutAxisY.WithTheme(Theme).From(LayoutView.Height - LayoutView.Padding).To(LayoutView.Padding).At(LayoutView.Padding);
-            LayoutThresholdLabel.WithTheme(Theme);
             LayoutTitleX.WithTheme(Theme);
             LayoutTitleY.WithTheme(Theme);
         }
@@ -54,10 +52,6 @@ namespace BlazorGraphs.Components
                                      .Medium()
                                      .WithTheme(Theme)
                                      .At(LayoutView.Padding / 2, LayoutView.Padding / 2);
-
-            LayoutThresholdLabel = TextLayout.MiddleLayout()
-                                             .Small()
-                                             .WithTheme(Theme);
         }
 
         private void OnBinEnter(Bin bin)

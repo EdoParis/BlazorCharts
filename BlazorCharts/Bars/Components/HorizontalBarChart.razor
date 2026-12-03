@@ -21,6 +21,24 @@
         int bar_index = 0;
         int originH = LayoutAxisX.StartingPoint.X + (int)(Model.ValAxis.Origin * LayoutAxisX.Amplitude);
 
+        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.ValAxis.Contains(Model.Threshold.Value))
+        {
+            int threshold_position = (int)(originH + Model.Threshold.Value * LayoutAxisX.Amplitude / Model.ValAxis.Size);
+
+            <line x1="@threshold_position"
+                  x2="@threshold_position"
+                  y1="@LayoutAxisY.StartingPoint.Y"
+                  y2="@LayoutAxisY.EndingPoint.Y"
+                  stroke="@Theme.AxisColorString()"
+                  stroke-opacity="0.6"
+                  stroke-dasharray="5"
+                  stroke-width="1px"
+                  vector-effect="non-scaling-stroke"
+                  class="fade-in"
+                  @key="@Model.Threshold">
+            </line>
+        }
+
         foreach(Bar bar in Model)
         {
             bar_index++;
@@ -64,27 +82,6 @@
                 </rect>
                 @LayoutLabelsStart.At(originH, (int)(LayoutAxisY.StartingPoint.Y + (bar_index - Model.BinAxis.Min) * LayoutAxisY.Amplitude / Model.BinAxis.Size)).Render(bar.Label);
             }
-        }
-
-        if (Model.Threshold.HasValue && Model.Threshold != 0 && Model.ValAxis.Contains(Model.Threshold.Value))
-        {
-            int threshold_position = (int)(originH + Model.Threshold.Value * LayoutAxisX.Amplitude / Model.ValAxis.Size);
-
-            <g class="fade-in"
-               @key="@Model.Threshold">
-                <line x1="@threshold_position"
-                      x2="@threshold_position"
-                      y1="@LayoutAxisY.StartingPoint.Y"
-                      y2="@(LayoutAxisY.EndingPoint.Y + LayoutThresholdLabel.Size)"
-                      stroke="@Theme.AxisColorString()"
-                      stroke-width="1px"
-                      stroke-dasharray="10"
-                      vector-effect="non-scaling-stroke"
-                      class="fade-in"
-                      @key="@Model.Threshold">
-                </line>
-                @LayoutThresholdLabel.At(threshold_position, LayoutAxisY.EndingPoint.Y).Render(Model.Threshold.Value);
-            </g>
         }
 
         @LayoutTitle.Render(Model.Title);

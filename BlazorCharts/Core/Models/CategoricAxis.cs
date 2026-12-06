@@ -6,7 +6,7 @@
 
         public CategoricAxis()
         {
-            range = new Interval(0, 0.5);
+            range = new Interval(0, 0);
             ticks = new List<Tick>();
         }
 

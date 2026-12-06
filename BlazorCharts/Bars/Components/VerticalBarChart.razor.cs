@@ -33,7 +33,7 @@ namespace BlazorGraphs.Components
             LayoutTooltip = TooltipLayout.Default();
 
             LayoutAxisY = AxisLayout.VerticalLayout()
-                                    .TicksInternal()
+                                    .FullExternal()
                                     .WithTickSize(20)
                                     .WithTheme(Theme)
                                     .From(LayoutView.Height - LayoutView.Padding)

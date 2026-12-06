@@ -38,7 +38,7 @@ namespace BlazorGraphs.Components
                                     .To(LayoutView.Padding);
 
             LayoutAxisX = AxisLayout.HorizontalLayout()
-                                    .TicksInternal()
+                                    .FullExternal()
                                     .WithTickSize(20)
                                     .WithTheme(Theme)
                                     .From(LayoutView.Padding)

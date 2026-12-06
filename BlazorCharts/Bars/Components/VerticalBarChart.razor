@@ -44,7 +44,7 @@
             bar_index++;
             @if (bar.Value < 0)
             {
-                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
+                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 2d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
                       y="@originV"
                       rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
@@ -60,11 +60,11 @@
                       @onpointerenter="() => OnBarEnter(bar)"
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
-                @LayoutLabelsTop.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
+                @LayoutLabelsTop.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
             }
             else
             {
-                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
+                <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 2d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size))"
                       y="@(originV + (int)(bar.Value * LayoutAxisY.Amplitude / Model.ValAxis.Size))"
                       rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                       ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
@@ -80,7 +80,7 @@
                       @onpointerenter="() => OnBarEnter(bar)"
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>
-                @LayoutLabelsBottom.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
+                @LayoutLabelsBottom.At(LayoutAxisX.StartingPoint.X + (int)((bar_index - 1 / 4d - Model.BinAxis.Min) * LayoutAxisX.Amplitude / Model.BinAxis.Size), originV).Render(bar.Label);
             }
         }
 

@@ -46,14 +46,19 @@
                     <th>Description</th>
                 </tr>
                 <tr>
+                    <td><span class="token function-name font-monospace">Reset</span></td>
+                    <td class="font-monospace"><span class="token property">void</span></td>
+                    <td>Reset the palette to the beginning.</td>
+                </tr>
+                <tr>
                     <td><span class="token function-name font-monospace">Next</span></td>
                     <td class="font-monospace"><span class="token keyword">Color</span></td>
                     <td>Next color taken from the set configured in the constructor</td>
                 </tr>
                 <tr>
-                    <td><span class="token function-name font-monospace">Reset</span></td>
-                    <td class="font-monospace"><span class="token property">void</span></td>
-                    <td>Reset the palette to the beginning.</td>
+                    <td><span class="token function-name font-monospace">Clone</span></td>
+                    <td class="font-monospace"><span class="token keyword">IColorStream</span></td>
+                    <td>Get a new palette with the same color sequence of the original one.</td>
                 </tr>
             </table>
         </div>
@@ -66,14 +71,7 @@
                 <div class="col col-sm-6 col-lg-4 col-12">
                     <div class="row g-3">
                         <div class="col-6 col-form-label">Palette</div>
-                        <div class="col-6">
-                            <select class="form-select" @onchange="@(e => OnPaletteSelect(int.Parse(e?.Value.ToString())))" @key="@palette_index">
-                                @foreach (var kvp in available_palettes)
-                                {
-                                    <option value="@kvp.Key" selected="@(kvp.Key == palette_index)">@kvp.Value.Name</option>
-                                }
-                            </select>
-                        </div>                    
+                        <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange"/></div>                 
                         <div class="col-12">
                             <PieChart Model="@model" Percentage></PieChart>
                         </div>
@@ -86,18 +84,8 @@
  &lt<span class="token tag bold">PieChart</span> <span class="token property bold">Model</span><span class="token string">="</span>@@model<span class="token string">"</span>/&gt
  
  @@{
-     <span class="token keyword">private</span> <span class="token property">Circulargram</span> model = <span class="token keyword">new</span> <span class="token class-name">Piegram</span>();
-
-     @if (palette_index == 8)
-     {
- <text><span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token keyword">new</span> <span class="token class-name">RandomPalette</span>();
- </text>
-     }
-     else
-     {
- <text><span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token class-name">Palettes</span>.@(available_palettes[palette_index].Name);
- </text>
-     }
+     <span class="token keyword">private</span> <span class="token property">Circulargram</span> model = <span class="token keyword">new</span> <span class="token class-name">Circulargram</span>();
+     <span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary));
 
      @foreach (Slice slice in model)
      {

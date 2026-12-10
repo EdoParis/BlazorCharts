@@ -11,7 +11,8 @@ namespace BlazorGraphs
         {
             ArgumentNullException.ThrowIfNull(colors);
             ArgumentOutOfRangeException.ThrowIfZero(colors.Length);
-            palette = colors;
+            palette = new Color[colors.Length];
+            Array.Copy(colors, palette, colors.Length);
             index = 0;
         }
 
@@ -29,6 +30,11 @@ namespace BlazorGraphs
         public void Reset()
         {
             index = 0;
+        }
+
+        public IColorStream Clone()
+        {
+            return new CyclicPalette(palette);
         }
     }
 }

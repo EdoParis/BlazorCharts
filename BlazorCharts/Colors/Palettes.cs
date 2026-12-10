@@ -6,12 +6,12 @@ namespace BlazorGraphs
     {
         public static CyclicPalette Primary
         {
-            get => new CyclicPalette(Color.Red,
-                                     Color.Orange,
-                                     Color.Gold,
-                                     Color.LimeGreen,
+            get => new CyclicPalette(Color.DodgerBlue,
                                      Color.Aqua,
-                                     Color.DodgerBlue,
+                                     Color.LimeGreen,
+                                     Color.Gold,
+                                     Color.Orange,
+                                     Color.Red,
                                      Color.Violet,
                                      Color.BlueViolet);
         }

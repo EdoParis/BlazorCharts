@@ -4,18 +4,20 @@ using System.Drawing;
 namespace BlazorGraphs
 {
     public class Cartesiangram : ILegend
-    { 
+    {
+        private IColorStream palette;
         private List<Serie<Datapoint>> series;
-        internal bool IsEmpty { get; private set; }
+        internal Boolean IsEmpty { get; private set; }
         internal NumericAxis AxisX { get; private set; }
         internal NumericAxis AxisY { get; private set; }
         internal IEnumerable<Serie<Datapoint>> Series { get => series.AsReadOnly(); }
-        public int SeriesCount { get => series?.Count ?? default; }
-        public string TitleX { get; set; }
-        public string TitleY { get; set; }
+        public Int32 SeriesCount { get => series?.Count ?? default; }
+        public String TitleX { get; set; }
+        public String TitleY { get; set; }
 
         public Cartesiangram(string title_x, string title_y)
         {
+            palette = Palettes.Primary;
             series = new List<Serie<Datapoint>>();
             AxisX = new NumericAxis();
             AxisY = new NumericAxis();
@@ -26,12 +28,15 @@ namespace BlazorGraphs
 
         public void Clear()
         {
-            series.ForEach(s => s?.Clear());
             AxisX = new NumericAxis();
             AxisY = new NumericAxis();
+            series.ForEach(s => s?.Clear());
             series.Clear();
+            palette.Reset();
             IsEmpty = true;
         }
+
+        public void AddSerie(string label, IEnumerable<Datapoint> points) => AddSerie(label, palette.Next(), points);
 
         public void AddSerie(string label, Color color, IEnumerable<Datapoint> points)
         {
@@ -48,6 +53,13 @@ namespace BlazorGraphs
                 IsEmpty = false;
             }
             series.Add(serie);
+        }
+
+        public void ApplyPalette(IColorStream colors)
+        {
+            ArgumentNullException.ThrowIfNull(colors);
+            palette = colors.Clone();
+            series.ForEach(s => s.Color = palette.Next());
         }
 
         public IEnumerable<LegendItem> ToLegend()

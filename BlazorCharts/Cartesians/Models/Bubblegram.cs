@@ -4,7 +4,8 @@ using System.Drawing;
 namespace BlazorGraphs
 {
     public class Bubblegram : ILegend
-    { 
+    {
+        private IColorStream palette;
         private List<Serie<Bubblepoint>> series;
         internal bool IsEmpty { get; private set; }
         internal NumericAxis AxisX { get; private set; }
@@ -17,6 +18,7 @@ namespace BlazorGraphs
 
         public Bubblegram(string title_x, string title_y)
         {
+            palette = Palettes.Primary;
             series = new List<Serie<Bubblepoint>>();
             AxisX = new NumericAxis();
             AxisY = new NumericAxis();
@@ -29,12 +31,15 @@ namespace BlazorGraphs
         public void Clear()
         {
             series.ForEach(s => s?.Clear());
+            series.Clear();
+            palette.Reset();
             AxisX = new NumericAxis();
             AxisY = new NumericAxis();
             AxisB = new NumericAxis();
-            series.Clear();
             IsEmpty = true;
         }
+
+        public void AddSerie(string label, IEnumerable<Bubblepoint> points) => AddSerie(label, palette.Next(), points);
 
         public void AddSerie(string label, Color color, IEnumerable<Bubblepoint> points)
         {
@@ -52,6 +57,13 @@ namespace BlazorGraphs
                 IsEmpty = false;
             }
             series.Add(serie);
+        }
+
+        public void ApplyPalette(IColorStream colors)
+        {
+            ArgumentNullException.ThrowIfNull(colors);
+            palette = colors.Clone();
+            series.ForEach(s => s.Color = palette.Next());
         }
 
         public IEnumerable<LegendItem> ToLegend()

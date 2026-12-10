@@ -6,6 +6,7 @@ namespace BlazorGraphs
 {
     public class Gaugegram : IEnumerable<Breakpoint>, ILegend
     {
+        private IColorStream palette;
         private List<Breakpoint> breakpoints;
         internal NumericAxis Axis { get; private set; }
         public Color Color { get; set; }
@@ -20,11 +21,32 @@ namespace BlazorGraphs
 
         public Gaugegram(double min, double max, string title, Color color)
         {
+            palette = Palettes.Primary;
             Axis = new NumericAxis(new Interval(min, max));
             breakpoints = new List<Breakpoint>();
             Color = color;
             Value = min;
             Title = title;
+        }
+
+        public Gaugegram(double min, double max, string title)
+        {
+            palette = Palettes.Primary;
+            Axis = new NumericAxis(new Interval(min, max));
+            breakpoints = new List<Breakpoint>();
+            Color = palette.Next();
+            Value = min;
+            Title = title;
+        }
+
+        public void AddBreakpoint(string label, double value)
+        {
+            AddBreakpoint(new Breakpoint()
+            {
+                Label = label,
+                Value = value,
+                Color = palette.Next()
+            });
         }
 
         public void AddBreakpoint(Breakpoint breakpoint)
@@ -50,6 +72,21 @@ namespace BlazorGraphs
         public void Clear()
         {
             breakpoints.Clear();
+            palette.Reset();
+        }
+
+        public void ApplyPalette(IColorStream colors)
+        {
+            ArgumentNullException.ThrowIfNull(colors);
+            palette = colors.Clone();
+            Color = palette.Next();
+
+            for (int i = 0; i < breakpoints.Count; i++)
+            {
+                Breakpoint breakpoint = breakpoints[i];
+                breakpoint.Color = palette.Next();
+                breakpoints[i] = breakpoint;
+            }
         }
 
         public IEnumerable<LegendItem> ToLegend()

@@ -27,5 +27,10 @@ namespace BlazorGraphs
         {
             random = new Random(seed);
         }
+
+        public IColorStream Clone()
+        {
+            return new RandomPalette(seed);
+        }
     }
 }

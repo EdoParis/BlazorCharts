@@ -2,55 +2,51 @@
 {
     internal class CategoricAxis : AxisBase
     {
-        private List<Tick> ticks;
+        private readonly List<String> labels;
 
         public CategoricAxis()
         {
             range = new Interval(0, 0);
-            ticks = new List<Tick>();
+            labels = new List<String>();
         }
 
         public void Include(string category)
         {
             range = new Interval(Min, Max + 1);
-            UpdateTicks();
-            AddTick(category);
+            labels.Add(category);
         }
 
         public void IncludeMany(string[] categories)
         {
-            range = new Interval(Min, Max + categories.Count());
-            UpdateTicks();
-
-            foreach (string category in categories)
-            {
-                AddTick(category);
-            }
+            labels.AddRange(categories);
+            range = new Interval(Min, Max + categories.Length);
         }
 
         public override IEnumerable<Tick> Ticks()
         {
-            return ticks.AsEnumerable();
-        }
+            List<Tick> ticks = new List<Tick>();
 
-        private void UpdateTicks()
-        {
-            for (int t = 0; t < ticks.Count; t++)
+            for (int i = 0; i < labels.Count; i++)
             {
-                Tick tick = ticks[t];
-                tick.RelativePosition = (t + 1 - range.Min) / range.Size;
-                ticks[t] = tick;
+                ticks.Add(new Tick()
+                {
+                    RelativePosition = (i + 0.5) / labels.Count,
+                    Label = labels[i],
+                    OnlyLabel = true,
+                    IsMaster = true
+                });
+
+                ticks.Add(new Tick()
+                {
+                    RelativePosition = (i + 1.0) / labels.Count,
+                });
             }
+            return ticks;
         }
 
-        private void AddTick(string category)
+        public IEnumerable<String> Categories()
         {
-            ticks.Add(new Tick()
-            {
-                RelativePosition = (range.Max - 1) / range.Size,
-                Label = category,
-                IsMaster = true
-            });
+            return labels.AsReadOnly();
         }
     }
 }

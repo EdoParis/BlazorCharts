@@ -42,5 +42,12 @@ namespace BlazorGraphs.Core
             }
             data.AddRange(list_values);
         }
+
+        public T At(int index)
+        {
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, Length);
+            ArgumentOutOfRangeException.ThrowIfLessThan(index, 0);
+            return data[index];
+        }
     }
 }

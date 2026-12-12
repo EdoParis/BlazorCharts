@@ -67,6 +67,12 @@ namespace BlazorGraphs.Core
             return this;
         }
 
+        public AxisLayout WithoutTicks()
+        {
+            TickSize = 0;
+            return this;
+        }
+
         public AxisLayout WithoutStartTick()
         {
             ShowStartTick = false;
@@ -175,15 +181,18 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            builder.OpenElement(sequence++, "line");
-                            builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
-                            builder.AddAttribute(sequence++, "stroke-width", "1px");
-                            builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
-                            builder.AddAttribute(sequence++, "x1", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
-                            builder.AddAttribute(sequence++, "x2", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
-                            builder.AddAttribute(sequence++, "y1", IsTickInternal ? StartingPoint.Y - (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.Y);
-                            builder.AddAttribute(sequence++, "y2", IsTickInternal ? StartingPoint.Y : StartingPoint.Y + (tick.IsMaster ? TickSize : TickSize / 2));
-                            builder.CloseElement();
+                            if (!tick.OnlyLabel)
+                            {
+                                builder.OpenElement(sequence++, "line");
+                                builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
+                                builder.AddAttribute(sequence++, "stroke-width", "1px");
+                                builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
+                                builder.AddAttribute(sequence++, "x1", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
+                                builder.AddAttribute(sequence++, "x2", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
+                                builder.AddAttribute(sequence++, "y1", IsTickInternal ? StartingPoint.Y - (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.Y);
+                                builder.AddAttribute(sequence++, "y2", IsTickInternal ? StartingPoint.Y : StartingPoint.Y + (tick.IsMaster ? TickSize : TickSize / 2));
+                                builder.CloseElement();
+                            }
 
                             if (tick.IsMaster)
                             {
@@ -265,15 +274,18 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            builder.OpenElement(sequence++, "line");
-                            builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
-                            builder.AddAttribute(sequence++, "stroke-width", "1px");
-                            builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
-                            builder.AddAttribute(sequence++, "y1", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                            builder.AddAttribute(sequence++, "y2", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                            builder.AddAttribute(sequence++, "x1", IsTickInternal ? StartingPoint.X : StartingPoint.X - (tick.IsMaster ? TickSize : TickSize / 2));
-                            builder.AddAttribute(sequence++, "x2", IsTickInternal ? StartingPoint.X + (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.X);
-                            builder.CloseElement();
+                            if (!tick.OnlyLabel)
+                            {
+                                builder.OpenElement(sequence++, "line");
+                                builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
+                                builder.AddAttribute(sequence++, "stroke-width", "1px");
+                                builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
+                                builder.AddAttribute(sequence++, "y1", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
+                                builder.AddAttribute(sequence++, "y2", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
+                                builder.AddAttribute(sequence++, "x1", IsTickInternal ? StartingPoint.X : StartingPoint.X - (tick.IsMaster ? TickSize : TickSize / 2));
+                                builder.AddAttribute(sequence++, "x2", IsTickInternal ? StartingPoint.X + (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.X);
+                                builder.CloseElement();
+                            }
 
                             if (tick.IsMaster)
                             {
@@ -383,15 +395,18 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            builder.OpenElement(sequence++, "line");
-                            builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
-                            builder.AddAttribute(sequence++, "stroke-width", "1px");
-                            builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
-                            builder.AddAttribute(sequence++, "x1", (int)(Center.X - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                            builder.AddAttribute(sequence++, "y1", (int)(Center.Y - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                            builder.AddAttribute(sequence++, "x2", (int)(Center.X - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                            builder.AddAttribute(sequence++, "y2", (int)(Center.Y - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                            builder.CloseElement();
+                            if (!tick.OnlyLabel)
+                            {
+                                builder.OpenElement(sequence++, "line");
+                                builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
+                                builder.AddAttribute(sequence++, "stroke-width", "1px");
+                                builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
+                                builder.AddAttribute(sequence++, "x1", (int)(Center.X - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "y1", (int)(Center.Y - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "x2", (int)(Center.X - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "y2", (int)(Center.Y - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.CloseElement();
+                            }
 
                             if (tick.IsMaster)
                             {

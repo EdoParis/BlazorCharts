@@ -1,6 +1,6 @@
 ﻿namespace BlazorGraphs.Core
 {
-    internal class ExceptionUtils
+    internal static class ExceptionUtils
     {
         public static void ThrowIfInvalid<T>(T validable) where T : IValidable
         {

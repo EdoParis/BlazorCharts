@@ -1,5 +1,6 @@
 ﻿using BlazorGraphs.Core;
 using Microsoft.AspNetCore.Components;
+using System.Runtime.CompilerServices;
 using System.Drawing;
 
 namespace BlazorGraphs.Components
@@ -11,14 +12,20 @@ namespace BlazorGraphs.Components
 
         [Parameter] public Theme Theme { get; set; }
         [Parameter] public Gaugegram Model { get; set; }
-        private int width = VIEW;
-        private int height = VIEW / 2 + PADDING;
-        private int radius = VIEW / 2 - 2 * PADDING;
-        private int padding = PADDING;
+        private readonly String GaugeId;
+        private Int32 width = VIEW;
+        private Int32 height = VIEW / 2 + PADDING;
+        private Int32 radius = VIEW / 2 - 2 * PADDING;
+        private Int32 padding = PADDING;
         private AxisLayout AxisLayout;
         private TextLayout ValueLayout;
         private TextLayout TitleLayout;
         private TooltipLayout LayoutTooltip;
+
+        public SemiCircleGauge() : base()
+        {
+            GaugeId = RuntimeHelpers.GetHashCode(this).ToString("X");
+        }
 
         protected override void OnParametersSet()
         {

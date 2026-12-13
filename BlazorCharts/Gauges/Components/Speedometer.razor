@@ -29,15 +29,15 @@
     {
         string gauge_path = Theme.RoundedShapes ? RoundedGaugePath(-3 * Math.PI / 4, 3 * Math.PI / 4) : GaugePath(-3 * Math.PI / 4, 3 * Math.PI / 4);
 
-        <clipPath id="gauge_clip">
+        <clipPath id="@($"clip-{GaugeId}")">
             <path d="@gauge_path">
             </path>
         </clipPath>
 
-        <g clip-path="url(#gauge_clip)">
+        <g clip-path="url(#@($"clip-{GaugeId}"))">
             @if (Model.HasBreakPoints)
             {
-                <clipPath id="breakpoints_clip">
+                <clipPath id="@($"clip-breakpoints-{GaugeId}")">
                     <path d="@gauge_path"
                           transform="rotate(@((270 * ((Model.LastBreakpointValue.Value - Model.Axis.Min) / Model.Axis.Size - 1)).ToString("#.0", CultureInfo.InvariantCulture)), @(width / 2), @(height / 2))">
                     </path>
@@ -53,7 +53,7 @@
                           stroke="@breakpoint.Color.ToHex()"
                           stroke-width="@padding"
                           stroke-opacity="0.6"
-                          clip-path="url(#breakpoints_clip)"
+                          clip-path="url(#@($"clip-breakpoints-{GaugeId}"))"
                           @onpointerenter="() => OnBreakpointEnter(breakpoint)"
                           @onpointerleave="() => LayoutTooltip.Hide()">
                     </path>

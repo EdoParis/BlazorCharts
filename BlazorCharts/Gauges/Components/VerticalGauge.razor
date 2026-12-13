@@ -22,7 +22,7 @@
     {
         if (Model.HasBreakPoints)
         {
-            <clipPath id="breakpoints_clip">
+            <clipPath id="@($"clip-breakpoints-{GaugeId}")">
                 <rect x="@(Reverse? padding / 2 : width / 2)"
                       y="@((int)(offsetV - (Model.LastBreakpointValue.Value - Model.Axis.Min) * scaleV))"
                       rx="@(Theme.RoundedShapes ? 10 : 0)"
@@ -42,7 +42,7 @@
                       width="@padding"
                       fill="@breakpoint.Color.ToHex()"
                       fill-opacity="0.6"
-                      clip-path="url(#breakpoints_clip)"
+                      clip-path="url(#@($"clip-breakpoints-{GaugeId}"))"
                       @onpointerenter="() => OnBreakpointEnter(breakpoint)"
                       @onpointerleave="() => LayoutTooltip.Hide()">
                 </rect>

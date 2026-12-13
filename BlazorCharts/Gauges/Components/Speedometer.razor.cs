@@ -1,5 +1,6 @@
 ﻿using BlazorGraphs.Core;
 using Microsoft.AspNetCore.Components;
+using System.Runtime.CompilerServices;
 using System.Drawing;
 
 namespace BlazorGraphs.Components
@@ -12,15 +13,21 @@ namespace BlazorGraphs.Components
         [Parameter] public Theme Theme { get; set; }
         [Parameter] public Boolean InnerAxis { get; set; }
         [Parameter] public Gaugegram Model { get; set; }
-        private int width = VIEW;
-        private int height = VIEW;
-        private int radius = VIEW / 2 - 2 * PADDING;
-        private int padding = PADDING;
+        private readonly String GaugeId;
+        private Int32 width = VIEW;
+        private Int32 height = VIEW;
+        private Int32 radius = VIEW / 2 - 2 * PADDING;
+        private Int32 padding = PADDING;
         private AxisLayout AxisInternalLayout;
         private AxisLayout AxisExternalLayout;
         private TextLayout ValueLayout;
         private TextLayout TitleLayout;
         private TooltipLayout LayoutTooltip;
+
+        public Speedometer() : base()
+        {
+            GaugeId = RuntimeHelpers.GetHashCode(this).ToString("X");
+        }
 
         protected override void OnParametersSet()
         {

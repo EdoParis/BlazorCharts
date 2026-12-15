@@ -1,0 +1,55 @@
+svg {
+    touch-action: none;
+    user-select: none;
+    max-height: 100%;
+    display: block;
+    margin: auto;
+    width: auto;
+}
+
+rect {
+    cursor: pointer;
+    transition-duration: 0.25s;
+}
+
+    rect:hover {
+        fill-opacity: 1.0;
+    }
+
+.scale-up {
+    animation: scale-y 0.5s linear;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+}
+
+.scale-down {
+    animation: scale-y 0.5s linear;
+    transform-box: fill-box;
+    transform-origin: top center;
+}
+
+.fade-in {
+    animation: fadein 0.5s ease-in;
+}
+
+@keyframes fadein {
+
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes scale-y {
+
+    0% {
+        transform: scaleY(0);
+    }
+
+    100% {
+        transform: scaleY(1);
+    }
+}

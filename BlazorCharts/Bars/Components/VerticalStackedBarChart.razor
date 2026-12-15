@@ -1,0 +1,106 @@
+@namespace BlazorGraphs.Components
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="background-color: @Theme.BackgroundString(); font-family: @Theme.FontString()"
+     viewBox="@(-LayoutView.Padding / 2) 0 @LayoutView.Width @LayoutView.Height"
+     @key="@Model"
+     @onmousemove="(e) => LayoutTooltip.Move(e)"
+     @onpointerleave="() => LayoutTooltip.Hide()"
+     @onpointerenter="(e) => LayoutTooltip.Move(e)">
+
+     @if (Model is null || Model.IsEmpty)
+     {
+        <rect x="@LayoutView.Padding"
+              y="@LayoutView.Padding"
+              width="@LayoutView.InternalWidth"
+              height="@LayoutView.InternalHeight"
+              fill="@Theme.BackgroundString()" />
+    }
+    else
+    {
+        @if (Model.SeriesCount > 0 && Model.GroupsCount > 0)
+        {
+            int originV = LayoutAxisY.StartingPoint.Y + (int)(Model.StackedAxis.Origin * LayoutAxisY.Amplitude);
+
+            if (originV != LayoutAxisX.StartingPoint.Y)
+            {
+                <line x1="@LayoutAxisX.StartingPoint.X"
+                      x2="@LayoutAxisX.EndingPoint.X"
+                      y1="@originV"
+                      y2="@originV"
+                      stroke="@Theme.AxisColorString()"
+                      stroke-opacity="0.6"
+                      stroke-dasharray="5"
+                      stroke-width="1px"
+                      vector-effect="non-scaling-stroke">
+                </line>
+            }
+
+            for (int group_index = 0; group_index < Model.GroupsCount; group_index++)
+            {
+                double cumulative_positive = 0;
+                double cumulative_negative = 0;
+                <g>
+                    @foreach (Serie<Bar> serie in Model.Series)
+                    {
+                        Bar bar = serie.At(group_index);
+                        @if (bar.Value < 0)
+                        {
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                                  y="@(originV + (int)(cumulative_negative * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))"
+                                  height="@((int)(bar.Value * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  stroke="@(serie.Color.ToHex())"
+                                  fill="@(serie.Color.ToHex())"
+                                  class="fade-in"
+                                  fill-opacity="0.6"
+                                  stroke-width="1px"
+                                  vector-effect="non-scaling-stroke"
+                                  clip-path="url(#@($"clip-{ChartId}-{group_index}"))"
+                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, bar))"
+                                  @onpointerenter="() => OnBarEnter(serie, bar)"
+                                  @onpointerleave="() => LayoutTooltip.Hide()">
+                            </rect>
+                            cumulative_negative += bar.Value;
+                        }
+                        else
+                        {
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                                  y="@(originV + (int)((bar.Value + cumulative_positive) * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))"
+                                  height="@((int)(-bar.Value * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  stroke="@(serie.Color.ToHex())"
+                                  fill="@(serie.Color.ToHex())"
+                                  class="fade-in"
+                                  fill-opacity="0.6"
+                                  stroke-width="1px"
+                                  vector-effect="non-scaling-stroke"
+                                  clip-path="url(#@($"clip-{ChartId}-{group_index}"))"
+                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, bar))"
+                                  @onpointerenter="() => OnBarEnter(serie, bar)"
+                                  @onpointerleave="() => LayoutTooltip.Hide()">
+                            </rect>
+                            cumulative_positive += bar.Value;
+                        }
+                    }
+
+                    @if (cumulative_positive - cumulative_negative > 0)
+                    {
+                        <clipPath id="@($"clip-{ChartId}-{group_index}")">
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                                  y="@(originV + (int)(cumulative_positive * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
+                                  ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
+                                  height="@((int)((cumulative_negative - cumulative_positive) * LayoutAxisY.Amplitude / Model.StackedAxis.Size))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))">
+                            </rect>
+                        </clipPath>
+                    }
+                </g>
+            }
+        }
+        @LayoutAxisY.Render(Model.StackedAxis);
+        @LayoutAxisX.Render(Model.LabelAxis);
+    }
+</svg>
+@LayoutTooltip.Render(Theme)

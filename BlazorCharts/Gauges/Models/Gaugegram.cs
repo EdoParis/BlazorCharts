@@ -22,7 +22,7 @@ namespace BlazorGraphs
         public Gaugegram(double min, double max, string title, Color color)
         {
             palette = Palettes.Primary;
-            Axis = new NumericAxis(new Interval(min, max));
+            Axis = new NumericAxis(min, max);
             breakpoints = new List<Breakpoint>();
             Color = color;
             Value = min;
@@ -32,7 +32,7 @@ namespace BlazorGraphs
         public Gaugegram(double min, double max, string title)
         {
             palette = Palettes.Primary;
-            Axis = new NumericAxis(new Interval(min, max));
+            Axis = new NumericAxis(min, max);
             breakpoints = new List<Breakpoint>();
             Color = palette.Next();
             Value = min;

@@ -2,7 +2,7 @@
 {
     internal class NumericAxis : AxisBase
     {
-        private int multiple;
+        private readonly int multiple;
         private bool is_default;
 
         public NumericAxis()
@@ -12,10 +12,22 @@
             multiple = 5;
         }
 
+        public NumericAxis(double min, double max) : this()
+        {
+            range = new Interval(min, max);
+            is_default = false;
+        }
+
         public NumericAxis(Interval interval) : this()
         {
             range = interval;
             is_default = false;
+        }
+
+        public override void Reset()
+        {
+            range = default;
+            is_default = true;
         }
 
         public bool Contains(double value)

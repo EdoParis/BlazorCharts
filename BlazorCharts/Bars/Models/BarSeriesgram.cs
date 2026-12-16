@@ -61,10 +61,10 @@ namespace BlazorGraphs
             palette.Reset();
             positive_cumulative.Clear();
             negative_cumulative.Clear();
-            LabelAxis = new CategoricAxis();
-            GroupedAxis = new NumericAxis();
-            StackedAxis = new NumericAxis();
-            PercentAxis = new NormalizedAxis();
+            LabelAxis.Reset();
+            GroupedAxis.Reset();
+            StackedAxis.Reset();
+            PercentAxis.Reset();
             GroupsCount = default;
             IsEmpty = true;
         }
@@ -93,8 +93,6 @@ namespace BlazorGraphs
                     min_cumulative += value;
 
                 GroupedAxis.Include(value);
-                PercentAxis.Include(max_cumulative / (max_cumulative - min_cumulative));
-                PercentAxis.Include(min_cumulative / (max_cumulative - min_cumulative));
                 serie_index++;
             }
             positive_cumulative.Add(max_cumulative);
@@ -104,6 +102,12 @@ namespace BlazorGraphs
             PercentAxis.Include(0);
             GroupedAxis.Include(0);
             LabelAxis.Include(category);
+
+            if (max_cumulative - min_cumulative > 0)
+            {
+                PercentAxis.Include(max_cumulative / (max_cumulative - min_cumulative));
+                PercentAxis.Include(min_cumulative / (max_cumulative - min_cumulative));
+            }
             GroupsCount++;
             IsEmpty = false;
         }
@@ -113,6 +117,7 @@ namespace BlazorGraphs
         public void AddSerie(string label, Color color, params double[] values)
         {
             ArgumentNullException.ThrowIfNull(values);
+            PercentAxis.Reset();
             Serie<Bar> serie = new Serie<Bar>()
             {
                 Label = label,

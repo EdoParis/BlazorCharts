@@ -27,7 +27,7 @@ namespace BlazorGraphs
         {
             slices.Clear();
             palette.Reset();
-            AxisR = new NumericAxis();
+            AxisR.Reset();
             Total = default;
             IsEmpty = true;
         }

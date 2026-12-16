@@ -46,8 +46,8 @@ namespace BlazorGraphs
         public void Clear()
         {
             bins.Clear();
-            AxisX = new NumericAxis();
-            AxisY = new NumericAxis();
+            AxisX.Reset();
+            AxisY.Reset();
             IsEmpty = true;
         }
 

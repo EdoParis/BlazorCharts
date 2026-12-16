@@ -33,9 +33,9 @@ namespace BlazorGraphs
             series.ForEach(s => s?.Clear());
             series.Clear();
             palette.Reset();
-            AxisX = new NumericAxis();
-            AxisY = new NumericAxis();
-            AxisB = new NumericAxis();
+            AxisX.Reset();
+            AxisY.Reset();
+            AxisB.Reset();
             IsEmpty = true;
         }
 

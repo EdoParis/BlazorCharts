@@ -28,8 +28,8 @@ namespace BlazorGraphs
 
         public void Clear()
         {
-            AxisX = new NumericAxis();
-            AxisY = new NumericAxis();
+            AxisX.Reset();
+            AxisY.Reset();
             series.ForEach(s => s?.Clear());
             series.Clear();
             palette.Reset();

@@ -43,8 +43,8 @@ namespace BlazorGraphs
         public void Clear()
         {
             bars.Clear();
-            BinAxis = new CategoricAxis();
-            ValAxis = new NumericAxis();
+            BinAxis.Reset();
+            ValAxis.Reset();
             IsEmpty = true;
         }
 

@@ -25,8 +25,8 @@ namespace BlazorGraphs
         public void Clear()
         {
             Data.Clear();
+            AxisR.Reset();
             IsEmpty = true;
-            AxisR = new NumericAxis();
         }
 
         public void Add(Rating rating)

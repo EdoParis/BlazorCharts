@@ -10,6 +10,12 @@
             labels = new List<String>();
         }
 
+        public override void Reset()
+        {
+            range = new Interval(0, 0);
+            labels.Clear();
+        }
+
         public void Include(string category)
         {
             range = new Interval(Min, Max + 1);

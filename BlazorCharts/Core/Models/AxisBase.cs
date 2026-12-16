@@ -9,6 +9,7 @@
         public double Size { get => range.Size; }
         public double Origin { get => -range.Min / range.Size; }
 
+        public abstract void Reset();
         public abstract IEnumerable<Tick> Ticks();
     }
 }

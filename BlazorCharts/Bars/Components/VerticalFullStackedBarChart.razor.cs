@@ -64,7 +64,7 @@ namespace BlazorGraphs.Components
                 Color = serie.Color
             })
             .WithTitle(serie.Label)
-            .WithLabel($"{percentage.ToString("0.#")}%")
+            .WithLabel(percentage.ToString("0.#%"))
             .Show();
         }
     }

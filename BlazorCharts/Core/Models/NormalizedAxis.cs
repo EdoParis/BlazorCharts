@@ -1,18 +1,18 @@
 ﻿namespace BlazorGraphs.Core
 {
-    internal class PercentAxis : AxisBase
+    internal class NormalizedAxis : AxisBase
     {
         private int multiple;
         private bool is_default;
 
-        public PercentAxis()
+        public NormalizedAxis()
         {
             range = default;
             is_default = true;
             multiple = 5;
         }
 
-        public PercentAxis(Interval interval) : this()
+        public NormalizedAxis(Interval interval) : this()
         {
             range = interval;
             is_default = false;
@@ -57,7 +57,7 @@
 
             if (Max != Min)
             {
-                int step = (int)(Size / multiple);
+                double step = 100 * Size / multiple;
 
                 if (step % multiple > multiple / 2)
                     step = step - step % multiple + multiple;
@@ -65,19 +65,19 @@
                     step = step - step % multiple;
 
                 if (step <= 0)
-                    step = 1;
+                    step = 100;
 
                 double ending_ticks = Max;
-                double starting_ticks = Min < 0 ? Min - Min % multiple - multiple : 
-                                                  Min - Min % multiple;
+                double starting_ticks = Min < 0 ? Min - Min % (step / 100) - (step / 100) : 
+                                                  Min - Min % (step / 100);
 
-                for (double t = starting_ticks; t <= ending_ticks; t += step)
+                for (double t = starting_ticks; t <= ending_ticks; t += step / 100)
                 {
                     double? last_tick = null;
 
                     for (int i = 0; i < multiple; i++)
                     {
-                        double tick_value = t + i * step / multiple;
+                        double tick_value = t + i * step / multiple / 100;
                         double tick_position = (tick_value - Min) / Size;
 
                         if (tick_value != last_tick && range.Contains(tick_value))
@@ -86,7 +86,7 @@
                             {
                                 RelativePosition = tick_position,
                                 IsMaster = i == 0,
-                                Label = i == 0 ? $"{tick_value.ToString("0")}%" : null
+                                Label = i == 0 ? tick_value.ToString("0%; -0%; 0%") : null
                             });
                             last_tick = tick_value;
                         }

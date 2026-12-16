@@ -68,8 +68,8 @@
                     step = 1;
 
                 double ending_ticks = Max;
-                double starting_ticks = Min < 0 ? Min - Min % multiple - multiple : 
-                                                  Min - Min % multiple;
+                double starting_ticks = Min < 0 ? Min - Min % step - step : 
+                                                  Min - Min % step;
 
                 for (double t = starting_ticks; t <= ending_ticks; t += step)
                 {
@@ -86,7 +86,7 @@
                             {
                                 RelativePosition = tick_position,
                                 IsMaster = i == 0,
-                                Label = i == 0 ? tick_value.ToString("0.###") : null
+                                Label = i == 0 ? tick_value.ToString("0.###; -0.###; 0.###") : null
                             });
                             last_tick = tick_value;
                         }

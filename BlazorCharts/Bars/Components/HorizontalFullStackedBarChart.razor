@@ -45,13 +45,14 @@
                     @foreach (Serie<Bar> serie in Model.Series)
                     {
                         Bar bar = serie.At(group_index);
-                        double percent_value = 100 * bar.Value / total;
-                        @if (percent_value >= 0)
+                        Bar normalized_bar = new Bar(bar.Label, bar.Value / total);
+
+                        @if (normalized_bar.Value >= 0)
                         {
                             <rect y="@(LayoutAxisY.StartingPoint.Y + (int)((group_index + 0.75 - Model.LabelAxis.Min) * LayoutAxisY.Amplitude / Model.LabelAxis.Size))"
                                   x="@(originV + (int)(cumulative_positive * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   height="@((int)(-LayoutAxisY.Amplitude / Model.LabelAxis.Size / 2))"
-                                  width="@((int)(percent_value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  width="@((int)(normalized_bar.Value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
                                   class="fade-in"
@@ -59,18 +60,18 @@
                                   stroke-width="1px"
                                   vector-effect="non-scaling-stroke"
                                   clip-path="url(#@($"clip-{ChartId}-{group_index}"))"
-                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, bar))"
-                                  @onpointerenter="() => OnBarEnter(serie, percent_value)"
+                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, normalized_bar))"
+                                  @onpointerenter="() => OnBarEnter(serie, normalized_bar.Value)"
                                   @onpointerleave="() => LayoutTooltip.Hide()">
                             </rect>
-                            cumulative_positive += percent_value;
+                            cumulative_positive += normalized_bar.Value;
                         }
                         else
                         {
                             <rect y="@(LayoutAxisY.StartingPoint.Y + (int)((group_index + 0.75 - Model.LabelAxis.Min) * LayoutAxisY.Amplitude / Model.LabelAxis.Size))"
-                                  x="@(originV + (int)((percent_value + cumulative_negative) * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  x="@(originV + (int)((normalized_bar.Value + cumulative_negative) * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   height="@((int)(-LayoutAxisY.Amplitude / Model.LabelAxis.Size / 2))"
-                                  width="@((int)(-percent_value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  width="@((int)(-normalized_bar.Value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
                                   class="fade-in"
@@ -78,11 +79,11 @@
                                   stroke-width="1px"
                                   vector-effect="non-scaling-stroke"
                                   clip-path="url(#@($"clip-{ChartId}-{group_index}"))"
-                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, bar))"
-                                  @onpointerenter="() => OnBarEnter(serie, percent_value)"
+                                  @onclick="async () => await OnBarClick.InvokeAsync(new BarEventArgs(serie, normalized_bar))"
+                                  @onpointerenter="() => OnBarEnter(serie, normalized_bar.Value)"
                                   @onpointerleave="() => LayoutTooltip.Hide()">
                             </rect>
-                            cumulative_negative += percent_value;
+                            cumulative_negative += normalized_bar.Value;
                         }
                     }
 
@@ -93,7 +94,7 @@
                                   x="@(originV + (int)(cumulative_negative * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
-                                  width="@((int)(100 * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   height="@((int)(-LayoutAxisY.Amplitude / Model.LabelAxis.Size / 2))">
                             </rect>
                         </clipPath>

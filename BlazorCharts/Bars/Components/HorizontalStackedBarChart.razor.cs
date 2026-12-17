@@ -25,7 +25,7 @@ namespace BlazorGraphs.Components
         {
             LayoutView.WithAspectRatio(AspectRatio);
             LayoutAxisX.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Width - LayoutView.Padding).At(LayoutView.Height - LayoutView.Padding);
-            LayoutAxisY.WithTheme(Theme).From(LayoutView.Height - LayoutView.Padding).To(LayoutView.Padding).At(LayoutView.Padding);
+            LayoutAxisY.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Height - LayoutView.Padding).At(LayoutView.Padding);
         }
 
         protected override void OnInitialized()
@@ -37,8 +37,8 @@ namespace BlazorGraphs.Components
                                     .FullExternal()
                                     .WithTickSize(20)
                                     .WithTheme(Theme)
-                                    .From(LayoutView.Height - LayoutView.Padding)
-                                    .To(LayoutView.Padding)
+                                    .From(LayoutView.Padding)
+                                    .To(LayoutView.Height - LayoutView.Padding)
                                     .At(LayoutView.Padding);
 
             LayoutAxisX = AxisLayout.HorizontalLayout()

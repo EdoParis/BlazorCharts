@@ -44,11 +44,11 @@
                     {
                         @if (bar.Value < 0)
                         {
-                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index + 0.25 + serie_index / (2d * Model.SeriesCount) - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index + 0.25 + serie_index / (2d * Model.SeriesCount) - Model.CategoryAxis.Min) * LayoutAxisX.Amplitude / Model.CategoryAxis.Size))"
                                   y="@originV"
                                   rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
-                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / (2 * Model.SeriesCount)))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.CategoryAxis.Size / (2 * Model.SeriesCount)))"
                                   height="@((int)(bar.Value * LayoutAxisY.Amplitude / Model.GroupedAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
@@ -63,11 +63,11 @@
                         }
                         else
                         {
-                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index + 0.25 + serie_index / (2d * Model.SeriesCount) - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((bar_index + 0.25 + serie_index / (2d * Model.SeriesCount) - Model.CategoryAxis.Min) * LayoutAxisX.Amplitude / Model.CategoryAxis.Size))"
                                   y="@(originV + (int)(bar.Value * LayoutAxisY.Amplitude / Model.GroupedAxis.Size))"
                                   rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
-                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / (2 * Model.SeriesCount)))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.CategoryAxis.Size / (2 * Model.SeriesCount)))"
                                   height="@((int)(-bar.Value * LayoutAxisY.Amplitude / Model.GroupedAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
@@ -88,7 +88,7 @@
         }
 
         @LayoutAxisY.Render(Model.GroupedAxis);
-        @LayoutAxisX.Render(Model.LabelAxis);
+        @LayoutAxisX.Render(Model.CategoryAxis);
     }
 </svg>
 @LayoutTooltip.Render(Theme)

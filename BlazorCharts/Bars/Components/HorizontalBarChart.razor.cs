@@ -20,7 +20,7 @@ namespace BlazorGraphs.Components
         protected override void OnParametersSet()
         {
             LayoutView.WithAspectRatio(AspectRatio);
-            LayoutAxisY.WithTheme(Theme).From(LayoutView.Height - LayoutView.Padding).To(LayoutView.Padding);
+            LayoutAxisY.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Height - LayoutView.Padding);
             LayoutAxisX.WithTheme(Theme).From(LayoutView.Padding).To(LayoutView.Width - LayoutView.Padding).At(LayoutView.Height - LayoutView.Padding); ;
             LayoutTitle.WithTheme(Theme).At(LayoutView.Width / 2, LayoutView.Height - LayoutView.Padding / 4);
             LayoutLabelsStart.WithTheme(Theme);
@@ -34,8 +34,8 @@ namespace BlazorGraphs.Components
 
             LayoutAxisY = AxisLayout.VerticalLayout()
                                     .WithTheme(Theme)
-                                    .From(LayoutView.Height - LayoutView.Padding)
-                                    .To(LayoutView.Padding);
+                                    .From(LayoutView.Padding)
+                                    .To(LayoutView.Height - LayoutView.Padding);
 
             LayoutAxisX = AxisLayout.HorizontalLayout()
                                     .FullExternal()

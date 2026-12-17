@@ -49,9 +49,9 @@
 
                         @if (normalized_bar.Value < 0)
                         {
-                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisX.Amplitude / Model.CategoryAxis.Size))"
                                   y="@(originV + (int)(cumulative_negative * LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
-                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.CategoryAxis.Size / 2))"
                                   height="@((int)(normalized_bar.Value * LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
@@ -68,9 +68,9 @@
                         }
                         else
                         {
-                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisX.Amplitude / Model.CategoryAxis.Size))"
                                   y="@(originV + (int)((normalized_bar.Value + cumulative_positive) * LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
-                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))"
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.CategoryAxis.Size / 2))"
                                   height="@((int)(-normalized_bar.Value * LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
                                   fill="@(serie.Color.ToHex())"
@@ -90,12 +90,12 @@
                     @if (cumulative_positive - cumulative_negative > 0)
                     {
                         <clipPath id="@($"clip-{ChartId}-{group_index}")">
-                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.LabelAxis.Min) * LayoutAxisX.Amplitude / Model.LabelAxis.Size))"
+                            <rect x="@(LayoutAxisX.StartingPoint.X + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisX.Amplitude / Model.CategoryAxis.Size))"
                                   y="@(originV + (int)(cumulative_positive * LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
                                   rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   height="@((int)(-LayoutAxisY.Amplitude / Model.PercentAxis.Size))"
-                                  width="@((int)(LayoutAxisX.Amplitude / Model.LabelAxis.Size / 2))">
+                                  width="@((int)(LayoutAxisX.Amplitude / Model.CategoryAxis.Size / 2))">
                             </rect>
                         </clipPath>
                     }
@@ -103,7 +103,7 @@
             }
         }
         @LayoutAxisY.Render(Model.PercentAxis);
-        @LayoutAxisX.Render(Model.LabelAxis);
+        @LayoutAxisX.Render(Model.CategoryAxis);
     }
 </svg>
 @LayoutTooltip.Render(Theme)

@@ -9,14 +9,14 @@ namespace BlazorGraphs
         private List<Serie<Bar>> series;
         private List<Double> positive_cumulative;
         private List<Double> negative_cumulative;
-        internal CategoricAxis LabelAxis { get; private set; }
+        internal CategoricAxis CategoryAxis { get; private set; }
         internal NumericAxis GroupedAxis { get; private set; }
         internal NumericAxis StackedAxis { get; private set; }
         internal NormalizedAxis PercentAxis { get; private set; }
         internal Boolean IsEmpty { get; private set; }
         internal IEnumerable<Serie<Bar>> Series { get => series.AsReadOnly(); }
         public Int32 SeriesCount { get => series?.Count ?? default; }
-        public Int32 GroupsCount { get; private set; }
+        public Int32 GroupsCount { get => CategoryAxis.LabelsCount; }
         public String Title { get; set; }
 
         public BarSeriesgram(string title)
@@ -25,7 +25,7 @@ namespace BlazorGraphs
             positive_cumulative = new List<double>();
             negative_cumulative = new List<double>();
             series = new List<Serie<Bar>>();
-            LabelAxis = new CategoricAxis();
+            CategoryAxis = new CategoricAxis();
             GroupedAxis = new NumericAxis();
             StackedAxis = new NumericAxis();
             PercentAxis = new NormalizedAxis();
@@ -37,10 +37,9 @@ namespace BlazorGraphs
         {
             ArgumentNullException.ThrowIfNull(categories);
             ArgumentOutOfRangeException.ThrowIfEqual(categories.Length, 0);
-            LabelAxis.IncludeMany(categories);
+            CategoryAxis.IncludeMany(categories);
             positive_cumulative.AddRange(Enumerable.Repeat(0.0, categories.Length));
             negative_cumulative.AddRange(Enumerable.Repeat(0.0, categories.Length));
-            GroupsCount = categories.Length;
         }
 
         internal double TotalAt(int group_id)
@@ -61,11 +60,10 @@ namespace BlazorGraphs
             palette.Reset();
             positive_cumulative.Clear();
             negative_cumulative.Clear();
-            LabelAxis.Reset();
+            CategoryAxis.Reset();
             GroupedAxis.Reset();
             StackedAxis.Reset();
             PercentAxis.Reset();
-            GroupsCount = default;
             IsEmpty = true;
         }
 
@@ -101,14 +99,13 @@ namespace BlazorGraphs
             StackedAxis.Include(max_cumulative);
             PercentAxis.Include(0);
             GroupedAxis.Include(0);
-            LabelAxis.Include(category);
+            CategoryAxis.Include(category);
 
             if (max_cumulative - min_cumulative > 0)
             {
                 PercentAxis.Include(max_cumulative / (max_cumulative - min_cumulative));
                 PercentAxis.Include(min_cumulative / (max_cumulative - min_cumulative));
             }
-            GroupsCount++;
             IsEmpty = false;
         }
 
@@ -125,7 +122,7 @@ namespace BlazorGraphs
             };
 
             int label_index = 0;
-            foreach (string category in LabelAxis.Categories())
+            foreach (string category in CategoryAxis.Labels)
             {
                 double value = label_index < values.Length ? values[label_index] : default;
 

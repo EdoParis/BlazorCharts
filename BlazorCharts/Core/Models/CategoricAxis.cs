@@ -3,6 +3,8 @@
     internal class CategoricAxis : AxisBase
     {
         private readonly List<String> labels;
+        public IEnumerable<String> Labels { get => labels.AsReadOnly(); }
+        public Int32 LabelsCount { get => labels?.Count ?? default; }
 
         public CategoricAxis()
         {
@@ -32,6 +34,12 @@
         {
             List<Tick> ticks = new List<Tick>();
 
+            ticks.Add(new Tick()
+            {
+                RelativePosition = 0,
+                IsMaster = true
+            });
+
             for (int i = 0; i < labels.Count; i++)
             {
                 ticks.Add(new Tick()
@@ -45,14 +53,10 @@
                 ticks.Add(new Tick()
                 {
                     RelativePosition = (i + 1.0) / labels.Count,
+                    IsMaster = true
                 });
             }
             return ticks;
-        }
-
-        public IEnumerable<String> Categories()
-        {
-            return labels.AsReadOnly();
         }
     }
 }

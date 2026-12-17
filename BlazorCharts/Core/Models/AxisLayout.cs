@@ -173,6 +173,8 @@ namespace BlazorGraphs.Core
 
                     if (ShowTicks)
                     {
+                        int max_label_length = axis is CategoricAxis cat_axis ? (int)Math.Abs(Amplitude / cat_axis.LabelsCount) : 2 * TickSize * Int16.MaxValue;
+
                         foreach (Tick tick in axis.Ticks())
                         {
                             if (tick.IsStartTick && !ShowStartTick)
@@ -194,14 +196,14 @@ namespace BlazorGraphs.Core
                                 builder.CloseElement();
                             }
 
-                            if (tick.IsMaster)
+                            if (tick.IsMaster && !string.IsNullOrEmpty(tick.Label))
                             {
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
                                 builder.AddAttribute(sequence++, "y", StartingPoint.Y);
                                 builder.AddAttribute(sequence++, "dy", IsLabelInternal ? "-1em" : "1em");
                                 builder.AddAttribute(sequence++, "style", $"font-size: {2 * TickSize}px; pointer-events: none; dominant-baseline: central; text-anchor: middle; fill: {Theme.TextColor?.ToHex() ?? CURRENT};");
-                                builder.AddContent(sequence++, tick.Label);
+                                builder.AddContent(sequence++, StringUtils.Truncate(tick.Label, 2 * TickSize, max_label_length));
                                 builder.CloseElement();
                             }
                         }
@@ -292,7 +294,7 @@ namespace BlazorGraphs.Core
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", StartingPoint.X);
                                 builder.AddAttribute(sequence++, "y", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? IsTickInternal ? "1em" : "0.5em" : IsTickInternal ? "-0.5em" : "-1em");
+                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? (IsTickInternal || tick.OnlyLabel) ? "1em" : "0.5em" : (IsTickInternal || tick.OnlyLabel) ? "-0.5em" : "-1em");
                                 builder.AddAttribute(sequence++, "style", $"font-size: {2 * TickSize}px; pointer-events: none; dominant-baseline: central; text-anchor: {(IsLabelInternal ? "start" : "end")}; fill: {Theme.TextColor?.ToHex() ?? CURRENT};");
                                 builder.AddContent(sequence++, tick.Label);
                                 builder.CloseElement();

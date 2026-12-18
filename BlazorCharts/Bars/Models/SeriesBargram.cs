@@ -3,7 +3,7 @@ using System.Drawing;
 
 namespace BlazorGraphs
 {
-    public class BarSeriesgram : ILegend
+    public class SeriesBargram : ILegend
     {
         private IColorStream palette;
         private List<Serie<Bar>> series;
@@ -19,7 +19,7 @@ namespace BlazorGraphs
         public Int32 GroupsCount { get => CategoryAxis.LabelsCount; }
         public String Title { get; set; }
 
-        public BarSeriesgram(string title)
+        public SeriesBargram(string title)
         {
             palette = Palettes.Primary;
             positive_cumulative = new List<double>();
@@ -33,7 +33,7 @@ namespace BlazorGraphs
             IsEmpty = true;
         }
 
-        public BarSeriesgram(string title, params string[] categories) : this(title)
+        public SeriesBargram(string title, params string[] categories) : this(title)
         {
             ArgumentNullException.ThrowIfNull(categories);
             ArgumentOutOfRangeException.ThrowIfEqual(categories.Length, 0);
@@ -67,6 +67,22 @@ namespace BlazorGraphs
             IsEmpty = true;
         }
 
+        public void ClearSeries()
+        {
+            series.ForEach(s => s.Clear());
+            series.Clear();
+            palette.Reset();
+            GroupedAxis.Reset();
+            StackedAxis.Reset();
+            PercentAxis.Reset();
+
+            for (int c = 0; c < GroupsCount; c++)
+            {
+                negative_cumulative[c] = 0;
+                positive_cumulative[c] = 0;
+            }
+        }
+
         public void AddCategory(string category, params double[] values)
         {
             ArgumentNullException.ThrowIfNull(values);
@@ -90,13 +106,13 @@ namespace BlazorGraphs
                 else
                     min_cumulative += value;
 
-                GroupedAxis.Include(value);
+                GroupedAxis.Include(1.1 * value);
                 serie_index++;
             }
             positive_cumulative.Add(max_cumulative);
             negative_cumulative.Add(min_cumulative);
-            StackedAxis.Include(min_cumulative);
-            StackedAxis.Include(max_cumulative);
+            StackedAxis.Include(1.1 * min_cumulative);
+            StackedAxis.Include(1.1 * max_cumulative);
             PercentAxis.Include(0);
             GroupedAxis.Include(0);
             CategoryAxis.Include(category);
@@ -137,9 +153,9 @@ namespace BlazorGraphs
                 else
                     negative_cumulative[label_index] += value;
 
-                GroupedAxis.Include(value);
-                StackedAxis.Include(positive_cumulative[label_index]);
-                StackedAxis.Include(negative_cumulative[label_index]);
+                GroupedAxis.Include(1.1 * value);
+                StackedAxis.Include(1.1 * positive_cumulative[label_index]);
+                StackedAxis.Include(1.1 * negative_cumulative[label_index]);
                 PercentAxis.Include(positive_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
                 PercentAxis.Include(negative_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
                 label_index++;

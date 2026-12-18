@@ -294,7 +294,7 @@ namespace BlazorGraphs.Core
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", StartingPoint.X);
                                 builder.AddAttribute(sequence++, "y", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? (IsTickInternal || tick.OnlyLabel) ? "1em" : "0.5em" : (IsTickInternal || tick.OnlyLabel) ? "-0.5em" : "-1em");
+                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? (IsTickInternal && !tick.OnlyLabel) ? "1em" : "0.5em" : (IsTickInternal || tick.OnlyLabel) ? "-0.5em" : "-1em");
                                 builder.AddAttribute(sequence++, "style", $"font-size: {2 * TickSize}px; pointer-events: none; dominant-baseline: central; text-anchor: {(IsLabelInternal ? "start" : "end")}; fill: {Theme.TextColor?.ToHex() ?? CURRENT};");
                                 builder.AddContent(sequence++, tick.Label);
                                 builder.CloseElement();

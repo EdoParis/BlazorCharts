@@ -2,7 +2,7 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
      style="background-color: @Theme.BackgroundString(); font-family: @Theme.FontString()"
-     viewBox="@(-LayoutView.Padding / 2) 0 @LayoutView.Width @LayoutView.Height"
+     viewBox="@(Reverse ? LayoutView.Padding / 2 : -LayoutView.Padding / 2) 0 @LayoutView.Width @LayoutView.Height"
      @key="@Model"
      @onmousemove="(e) => LayoutTooltip.Move(e)"
      @onpointerleave="() => LayoutTooltip.Hide()"
@@ -20,14 +20,14 @@
     {
         @if (Model.SeriesCount > 0 && Model.GroupsCount > 0)
         {
-            int originV = LayoutAxisX.StartingPoint.X + (int)(Model.PercentAxis.Origin * LayoutAxisX.Amplitude);
+            int originH = LayoutAxisX.StartingPoint.X + (int)(Model.PercentAxis.Origin * LayoutAxisX.Amplitude);
 
-            if (originV != LayoutAxisY.StartingPoint.X)
+            if (originH != LayoutAxisY.StartingPoint.X)
             {
                 <line y1="@LayoutAxisY.StartingPoint.Y"
                       y2="@LayoutAxisY.EndingPoint.Y"
-                      x1="@originV"
-                      x2="@originV"
+                      x1="@originH"
+                      x2="@originH"
                       stroke="@Theme.AxisColorString()"
                       stroke-opacity="0.6"
                       stroke-dasharray="5"
@@ -50,7 +50,7 @@
                         @if (normalized_bar.Value >= 0)
                         {
                             <rect y="@(LayoutAxisY.StartingPoint.Y + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisY.Amplitude / Model.CategoryAxis.Size))"
-                                  x="@(originV + (int)(cumulative_positive * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  x="@(originH + (int)(cumulative_positive * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   height="@((int)(LayoutAxisY.Amplitude / Model.CategoryAxis.Size / 2))"
                                   width="@((int)(normalized_bar.Value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
@@ -69,7 +69,7 @@
                         else
                         {
                             <rect y="@(LayoutAxisY.StartingPoint.Y + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisY.Amplitude / Model.CategoryAxis.Size))"
-                                  x="@(originV + (int)((normalized_bar.Value + cumulative_negative) * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  x="@(originH + (int)((normalized_bar.Value + cumulative_negative) * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   height="@((int)(LayoutAxisY.Amplitude / Model.CategoryAxis.Size / 2))"
                                   width="@((int)(-normalized_bar.Value * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   stroke="@(serie.Color.ToHex())"
@@ -91,7 +91,7 @@
                     {
                         <clipPath id="@($"clip-{ChartId}-{group_index}")">
                             <rect y="@(LayoutAxisY.StartingPoint.Y + (int)((group_index + 0.25 - Model.CategoryAxis.Min) * LayoutAxisY.Amplitude / Model.CategoryAxis.Size))"
-                                  x="@(originV + (int)(cumulative_negative * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
+                                  x="@(originH + (int)(cumulative_negative * LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
                                   rx="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   ry="@(Theme.RoundedShapes ? LayoutView.Padding / 10 : 0)"
                                   width="@((int)(LayoutAxisX.Amplitude / Model.PercentAxis.Size))"
@@ -102,8 +102,10 @@
                 </g>
             }
         }
-        @LayoutAxisY.Render(Model.CategoryAxis);
+
         @LayoutAxisX.Render(Model.PercentAxis);
+        @LayoutAxisY.Render(Model.CategoryAxis);
+        @LayoutTitle.Render(Model.Title);
     }
 </svg>
 @LayoutTooltip.Render(Theme)

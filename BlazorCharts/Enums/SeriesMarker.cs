@@ -10,6 +10,7 @@
         Cross,
         Plus,
         Dashedline,
-        Solidline
+        Solidline,
+        Sparkle
     }
 }

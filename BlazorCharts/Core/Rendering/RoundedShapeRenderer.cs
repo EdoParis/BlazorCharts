@@ -174,5 +174,26 @@
                               .Close()
                               .Build();
         }
+
+        public static string RenderSparkle(double x, double y, double size)
+        {
+            double s = size / Math.Sqrt(2);            
+            double roundness = s > 4 * ROUNDING ? ROUNDING : s / 4;
+            double w = roundness / Math.Sqrt(2);
+            double radius = 1.5 * s - 4 * w;
+
+            return PathBuilder.CreateBuilder()
+                              .MoveTo(x + w, y + s - w)
+                              .SmallArcClockwise(radius, x + s - w, y + w)
+                              .SmallArcCounterclockwise(w, x + s - w, y - w)
+                              .SmallArcClockwise(radius, x + w, y - s + w)
+                              .SmallArcCounterclockwise(w, x - w, y - s + w)
+                              .SmallArcClockwise(radius, x - s + w, y - w)
+                              .SmallArcCounterclockwise(w, x - s + w, y + w)
+                              .SmallArcClockwise(radius, x - w, y + s - w)
+                              .SmallArcCounterclockwise(w, x + w, y + s - w)
+                              .Close()
+                              .Build();
+        }
     }
 }

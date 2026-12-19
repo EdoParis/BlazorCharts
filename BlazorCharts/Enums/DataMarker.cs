@@ -7,6 +7,7 @@
         Diamond = SeriesMarker.Diamond,
         Triangle = SeriesMarker.Triangle,
         Cross = SeriesMarker.Cross,
-        Plus = SeriesMarker.Plus
+        Plus = SeriesMarker.Plus,
+        Sparkle = SeriesMarker.Sparkle
     }
 }

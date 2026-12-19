@@ -29,6 +29,10 @@
                     return rounded ? RoundedShapeRenderer.RenderCross(x, y, size) :
                                      ShapeRenderer.RenderCross(x, y, size);
 
+                case DataMarker.Sparkle:
+                    return rounded ? RoundedShapeRenderer.RenderSparkle(x, y, size) :
+                                     ShapeRenderer.RenderSparkle(x, y, size);
+
                 default:
                     throw new NotImplementedException();
             }
@@ -72,6 +76,10 @@
                 case SeriesMarker.Dashedline:
                     return rounded ? RoundedShapeRenderer.RenderDashedLine(x, y, size) :
                                      ShapeRenderer.RenderDashedLine(x, y, size);
+
+                case SeriesMarker.Sparkle:
+                    return rounded ? RoundedShapeRenderer.RenderSparkle(x, y, size) :
+                                     ShapeRenderer.RenderSparkle(x, y, size);
 
                 default:
                     throw new NotImplementedException();

@@ -130,5 +130,24 @@
                               .Close()
                               .Build();
         }
+
+        public static string RenderSparkle(double x, double y, double size)
+        {
+            double ratio = 0.45;
+            double s = size / Math.Sqrt(2);
+            double r = s * (1 - ratio * Math.Sqrt(2));
+
+            return PathBuilder.CreateBuilder()
+                              .MoveTo(x, y + s)
+                              .LineTo(x + r, y + r)
+                              .LineTo(x + s , y)
+                              .LineTo(x + r, y - r)
+                              .LineTo(x, y - s)
+                              .LineTo(x - r, y - r)
+                              .LineTo(x - s, y)
+                              .LineTo(x - r, y + r)
+                              .Close()
+                              .Build();
+        }
     }
 }

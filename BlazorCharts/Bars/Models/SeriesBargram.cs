@@ -153,11 +153,14 @@ namespace BlazorGraphs
                 else
                     negative_cumulative[label_index] += value;
 
-                GroupedAxis.Include(1.1 * value);
-                StackedAxis.Include(1.1 * positive_cumulative[label_index]);
-                StackedAxis.Include(1.1 * negative_cumulative[label_index]);
-                PercentAxis.Include(positive_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
-                PercentAxis.Include(negative_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
+                if (value != 0)
+                {
+                    GroupedAxis.Include(1.1 * value);
+                    StackedAxis.Include(1.1 * positive_cumulative[label_index]);
+                    StackedAxis.Include(1.1 * negative_cumulative[label_index]);
+                    PercentAxis.Include(positive_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
+                    PercentAxis.Include(negative_cumulative[label_index] / (positive_cumulative[label_index] - negative_cumulative[label_index]));
+                }
                 label_index++;
             }
             GroupedAxis.Include(0);

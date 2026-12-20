@@ -1,0 +1,156 @@
+﻿@page "/charts/groupedbarcharts"
+
+<PageTitle>Grouped BarCharts</PageTitle>
+
+<h3>Grouped Barcharts</h3>
+<p>
+    A grouped barchart plots many series of values for levels of a categorical feature as bars.
+    Levels are plotted on one chart axis, and values are plotted on the other axis.
+    Each categorical value claims many bars as series number, and the length of each bar corresponds to the bar’s value.
+</p>
+<p>
+    There are two separated components for vertical and the horizontal orientation 
+    (<span class="token keyword font-monospace">@(nameof(VerticalGroupedBarChart))</span>, 
+     <span class="token keyword font-monospace">@(nameof(HorizontalGroupedBarChart))</span>) 
+    both of them have the same parameters and data model.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Theme</td>
+                    <td class="font-monospace"><span class="token keyword">Theme</span><a class="bi-arrow-90deg-right px-2" href="layout/themes"></a></td>
+                    <td>Chart customization colors</td>
+                </tr>
+                <tr>
+                    <td>Model</td>
+                    <td class="font-monospace"><span class="token keyword">SeriesBargram</span><a class="bi-arrow-90deg-right px-2" href="models/seriesbargram"></a></td>
+                    <td>Data model</td>
+                </tr>
+                <tr>
+                    <td>AspectRatio</td>
+                    <td class="font-monospace"><span class="token property">Double</span></td>
+                    <td>Define the width/height ratio of the chart</td>
+                </tr>
+                <tr>
+                    <td>Reverse</td>
+                    <td class="font-monospace"><span class="token property">Boolean</span></td>
+                    <td>Flip left/right or top/bottom the categories axis position</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tr>
+                    <th>Event</th>
+                    <th>Args</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>OnBarClick</td>
+                    <td class="font-monospace"><span class="token keyword">BarEventArgs</span></td>
+                    <td>Bar click event</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</p>
+<p>
+    <div class="card">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-6 col-form-label">Theme</div>
+                <div class="col-6"><ThemeSelect @bind-Value="@theme" /></div>
+                <div class="col-6 col-form-label">Palette</div>
+                <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange" /></div>
+                <div class="col-6 col-form-label">Aspect ratio</div>
+                <div class="col-6">
+                    <select class="form-select" @bind="@aspectratio">
+                        <option value="@AspectRatios.Square">@nameof(AspectRatios.Square)</option>
+                        <option value="@AspectRatios.Higher">@nameof(AspectRatios.Higher)</option>
+                        <option value="@AspectRatios.Vertical">@nameof(AspectRatios.Vertical)</option>
+                        <option value="@AspectRatios.Portrait">@nameof(AspectRatios.Portrait)</option>
+                        <option value="@AspectRatios.Standard">@nameof(AspectRatios.Standard)</option>
+                        <option value="@AspectRatios.Photo">@nameof(AspectRatios.Photo)</option>
+                        <option value="@AspectRatios.Widescreen">@nameof(AspectRatios.Widescreen)</option>
+                        <option value="@AspectRatios.Panoramic">@nameof(AspectRatios.Panoramic)</option>
+                        <option value="@AspectRatios.Ultrawide">@nameof(AspectRatios.Ultrawide)</option>
+                        <option value="@AspectRatios.Extralarge">@nameof(AspectRatios.Extralarge)</option>
+                    </select>
+                </div>
+                <div class="col-6 col-form-label">Values range</div>
+                <div class="col-6"><InputNumber class="form-control" @bind-Value="range"></InputNumber></div>
+                <div class="col-6">Reverse</div>
+                <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@reverse" /></div></div>
+                <div class="col-12">
+                    <LegendStanding Model="@model1"
+                                    Theme="@theme"
+                                    FlipItems/>
+                </div>
+            </div>
+            <div class="row row-cols-md-2 row-cols-1 g-3 mb-3">
+                <div class="col" style="max-height: 30em;">
+                    <VerticalGroupedBarChart Model="@model1"
+                                             Theme="@theme"
+                                             Reverse="@reverse"
+                                             AspectRatio="@aspectratio"
+                                             OnBarClick="OnBarClick" />
+                </div>
+                <div class="col" style="max-height: 30em;">
+                    <HorizontalGroupedBarChart Model="@model1"
+                                               Theme="@theme"
+                                               AspectRatio="@aspectratio"
+                                               Reverse="@reverse"
+                                               OnBarClick="OnBarClick" />
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-3"><button type="button" class="btn btn-danger w-100 text-truncate" @onclick="OnChartClear">Clear</button></div>
+                <div class="col-3"><button type="button" class="btn btn-warning w-100 text-truncate" @onclick="OnSeriesClear">Clear Series</button></div>
+                <div class="col-3"><button type="button" class="btn btn-primary w-100 text-truncate" @onclick="OnSerieAdd">Add Serie</button></div>
+                <div class="col-3"><button type="button" class="btn btn-success w-100 text-truncate" @onclick="OnCategoryAdd">Add Category</button></div>
+            </div>
+        </div>
+    </div>
+</p>
+<div class="card">
+    <div class="card-body">
+        <div class="small border">
+            <pre class="language-csharp m-0 h-100">
+                <code>
+ &lt<span class="token tag bold">VerticalGroupedBarChart</span> <span class="token property bold">Model</span><span class="token string">="</span>@@model<span class="token string">"</span> 
+                <span class="token property bold">AspectRatio</span><span class="token string">="</span><span class="token class-name">AspectRatios</span>.Square<span class="token string">"</span>
+                <span class="token property bold">OnClick</span><span class="token string">="</span><span class="token function">OnClickHandler</span><span class="token string">"</span>/&gt
+
+ &lt<span class="token tag bold">HorizontalGroupedBarChart</span> <span class="token property bold">Model</span><span class="token string">="</span>@@model<span class="token string">"</span> 
+                <span class="token property bold">AspectRatio</span><span class="token string">="</span><span class="token class-name">AspectRatios</span>.Square<span class="token string">"</span>
+                <span class="token property bold">OnClick</span><span class="token string">="</span><span class="token function">OnClickHandler</span><span class="token string">"</span>/&gt
+ 
+ @@{
+     <span class="token keyword">private</span> <span class="token property">SeriesBargram</span> model = <span class="token keyword">new</span> <span class="token class-name">SeriesBargram</span>(<span class="token string">"Title-chart"</span>, <span class="token string">"group-1"</span>, <span class="token string">"group-2"</span>, <span class="token string">"group-3"</span>, <span class="token string">"group-4"</span>);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-1"</span>, 5, 10, 15, 20);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-2"</span>, 10, 15, 20, 25);
+     model.<span class="token function">AddCategory</span>(<span class="token string">"group-5"</span>, 30, 35);
+ 
+     <span class="token keyword">private</span> <span class="token keyword">void</span> <span class="token function">OnClickHandler</span>(<span class="token class-name">BarEventArgs</span> e)
+     {
+         <span class="token class-name">Console</span>.<span>WriteLine</span>(<span class="token string">$"clicked serie:</span> {e.serie}<span class="token string">"</span>);
+         <span class="token class-name">Console</span>.<span>WriteLine</span>(<span class="token string">$"clicked bar of category:</span> {e.Bar.Label}<span class="token string">"</span>);
+         <span class="token class-name">Console</span>.<span>WriteLine</span>(<span class="token string">$"clicked bar with value:</span> {e.Bar.Value}<span class="token string">"</span>);
+     }
+ }
+                </code>
+            </pre>
+        </div>
+    </div>
+</div>

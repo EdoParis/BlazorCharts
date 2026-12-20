@@ -9,12 +9,12 @@
     </div>
 </header>
 <nav class="shadow border-bottom bg-body text-body w-100 p-4" hidden="@HiddenMenu" data-bs-theme="@(IsDarkMode ? "dark" : "light")">
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 mb-3">
         <div class="col">
             <div class="d-flex flex-column justify-content-between h-100">
                 <div>
                     <h5 class="bi-graph-up text-truncate"> Cartesians</h5>
-                    <ul class="list-group list-group-flush border-top border-bottom mb-3">
+                    <ul class="list-group list-group-flush border-top border-bottom mb-4">
                         <a class="list-group-item @(CurrentPage == PageEnum.LineChart ? "disabled" : "list-group-item-action")" href="charts/linechart">Linechart</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.StepChart ? "disabled" : "list-group-item-action")" href="charts/stepchart">Stepchart</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.ScatterChart ? "disabled" : "list-group-item-action")" href="charts/scatterchart">Scatterchart</a>
@@ -35,19 +35,22 @@
         <div class="col">
             <div class="d-flex flex-column justify-content-between h-100">
                 <div>
+                    <h5 class="bi-bar-chart text-truncate"> Bars</h5>
+                    <ul class="list-group list-group-flush border-top border-bottom mb-4">
+                        <a class="list-group-item @(CurrentPage == PageEnum.Histogram ? "disabled" : "list-group-item-action")" href="charts/histogram">Histogram</a>
+                        <a class="list-group-item @(CurrentPage == PageEnum.BarCharts ? "disabled" : "list-group-item-action")" href="charts/barcharts">Barcharts</a>
+                        <a class="list-group-item @(CurrentPage == PageEnum.GroupedBarCharts ? "disabled" : "list-group-item-action")" href="charts/groupedbarcharts">Grouped barcharts</a>
+                        <a class="list-group-item @(CurrentPage == PageEnum.StackedBarCharts ? "disabled" : "list-group-item-action")" href="charts/stackedbarcharts">Stacked barcharts</a>
+                        <a class="list-group-item @(CurrentPage == PageEnum.FullStackedBarCharts ? "disabled" : "list-group-item-action")" href="charts/fullstackedbarcharts">FullStacked barcharts</a>
+                    </ul>
+                </div>
+                <div>
                     <h5 class="bi-speedometer2 text-truncate"> Gauges</h5>
-                    <ul class="list-group list-group-flush border-top border-bottom mb-3">
+                    <ul class="list-group list-group-flush border-top border-bottom">
                         <a class="list-group-item @(CurrentPage == PageEnum.HorizontalGauge ? "disabled" : "list-group-item-action")" href="gauges/horizontalgauge">Horizontal</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.VerticalGauge ? "disabled" : "list-group-item-action")" href="gauges/verticalgauge">Vertical</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.SemicircleGauge ? "disabled" : "list-group-item-action")" href="gauges/semicirclegauge">Semicircle</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.Speedometer ? "disabled" : "list-group-item-action")" href="gauges/speedometer">Speedometer</a>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="bi-bar-chart text-truncate"> Bars</h5>
-                    <ul class="list-group list-group-flush border-top border-bottom">
-                        <a class="list-group-item @(CurrentPage == PageEnum.Histogram ? "disabled" : "list-group-item-action")" href="charts/histogram">Histogram</a>
-                        <a class="list-group-item @(CurrentPage == PageEnum.BarCharts ? "disabled" : "list-group-item-action")" href="charts/barcharts">Barcharts</a>
                     </ul>
                 </div>
             </div>
@@ -56,7 +59,7 @@
             <div class="d-flex flex-column justify-content-between h-100">
                 <div>
                     <h5 class="text-truncate bi-palette"> Layout</h5>
-                    <ul class="list-group list-group-flush border-top border-bottom mb-3">
+                    <ul class="list-group list-group-flush border-top border-bottom mb-4">
                         <a class="list-group-item @(CurrentPage == PageEnum.AspectRatio ? "disabled" : "list-group-item-action")" href="layout/aspectratio">Aspect ratio</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.LegendBar ? "disabled" : "list-group-item-action")" href="layout/legendbar">Legend</a>
                         <a class="list-group-item @(CurrentPage == PageEnum.Colors ? "disabled" : "list-group-item-action")" href="layout/colors">Colors</a>
@@ -76,7 +79,7 @@
             </div>
         </div>
     </div>
-    <h5 class="d-flex justify-content-end mt-3"><a href="#">Home <span class="bi-house"></span></a></h5>
+    <h5 class="d-flex justify-content-end"><a href="#">Home <span class="bi-house"></span></a></h5>
 </nav>
 <main class="row overflow-auto text-body h-100 p-3" data-bs-theme="@(IsDarkMode ? "dark" : "light")">
     <div class="col fadein-animation" @key="@CurrentPage">

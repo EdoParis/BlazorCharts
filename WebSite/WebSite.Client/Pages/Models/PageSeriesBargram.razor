@@ -1,0 +1,126 @@
+﻿@page "/models/seriesbargram"
+
+<PageTitle>SeriesBargram</PageTitle>
+
+<h3>SeriesBargram</h3>
+<p>
+    The data model, <span class="token keyword font-monospace">@(nameof(SeriesBargram))</span>, contains all the information about the series, categories,
+    and numeric ranges of the axes for every possible multi-series barchart configuration. <br />
+    This allows you to change the visualization without changing the data entry in the chart.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tbody>
+                    <tr>
+                        <th>Layout</th>
+                        <th>Horizontal</th>
+                        <th>Vertical</th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <td>Grouped</td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(HorizontalGroupedBarChart))</span></td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(VerticalGroupedBarChart))</span></td>
+                        <td><a class="bi-arrow-90deg-right px-2" href="/charts/groupedbarcharts"></a></td>
+                    </tr>
+                    <tr>
+                        <td>Stacked</td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(HorizontalStackedBarChart))</span></td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(VerticalStackedBarChart))</span></td>
+                        <td><a class="bi-arrow-90deg-right px-2" href="/charts/stackedbarcharts"></a></td>
+                    </tr>
+                    <tr>
+                        <td>FullStacked</td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(HorizontalFullStackedBarChart))</span></td>
+                        <td class="font-monospace"><span class="token keyword">@(nameof(VerticalFullStackedBarChart))</span></td>
+                        <td><a class="bi-arrow-90deg-right px-2" href="/charts/fullstackedbarcharts"></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</p>
+<h5>Populate data model</h5>
+<p>
+    The data model can be populated either by adding a data series or a new category. <br />
+    When adding a new series, the values ​​are associated with each category; when adding a new category, they are associated with each series.
+    If there are insufficient values, the remaining categories or series are assigned a default value of zero; otherwise, excess values ​​are ignored.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tbody>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.AddSerie))</span>(<span class="token keyword">string</span> label, <span class="token keyword">Color</span> color, <span class="token property">Double</span>[] values)</td>
+                        <td>Add a new serie to the model with label, color and values specified</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.AddSerie))</span>(<span class="token keyword">string</span> label, <span class="token property">Double</span>[] values)</td>
+                        <td>Add a new serie to the model with label and values specified, while the color is chosen by the internal palette.</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.AddCategory))</span>(<span class="token keyword">string</span> label, <span class="token property">Double</span>[] values)</td>
+                        <td>Add a new category to the model with label specified, and associate each value to the corresponding serie</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</p>
+<h5>Clear data model</h5>
+<p>
+    Cleaning the data model means removing the data entered up to that point. <br />
+    You can either clean the data model entirely, or just remove the data series, leaving the categories unchanged.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tbody>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.Clear))</span>()</td>
+                        <td>Removes all the data from the model</td>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.ClearSeries))</span>()</td>
+                        <td>Removes all series from the model, leaving the categories unchanged</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</p>
+<h5>Colors</h5>
+<p>
+    The data model has a built-in color palette; by default, this is the <span class="token keyword font-monospace">Palettes</span>.@(nameof(Palettes.Primary)). <br />
+    You can change the palette by assigning a custom one, thus updating the data series colors with those defined in the new palette.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tbody>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td class="font-monospace"><span class="token function-name">@(nameof(SeriesBargram.ApplyPalette))</span>(<span class="token class-name">@nameof(IColorStream)</span> colors)</td>
+                        <td>Assign the new palette to the data model and apply the new colors to the data series.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</p>

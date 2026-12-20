@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using BlazorGraphs;
+using Microsoft.AspNetCore.Components;
+using System;
 using System.Drawing;
-using BlazorGraphs;
 
 namespace WebApp.Pages.Charts
 {
-    public partial class PageHorizontalBarChart : ComponentBase
+    public partial class PageBarCharts : ComponentBase
     {
         private Bargram model1;
         private Random random;

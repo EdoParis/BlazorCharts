@@ -4,7 +4,7 @@
 	<TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>3.3.0</Version>
+    <Version>3.4.0</Version>
     <Title>BlazorGraphs</Title>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -16,11 +16,15 @@
 	  <RepositoryType>git</RepositoryType>
     <Description>Lightweight library for drawing native .svg charts and gauges for Blazor (No Javascript). Supported all rendering modes (WASM, SSR)</Description>
     <PackageReleaseNotes>
-		- Added .net10 support
-		- Added LegendStanding component
-		- Added FlipItems parameter to legends
-		- Refactoring svg path generation
-		- Fix text color of horizontal barchart
+		- Added Grouped barcharts
+		- Added Stacked barcharts
+		- Added Fullstacked barcharts
+		- Added editable Threshold to barcharts and histogram
+		- Added marker shape Sparkle
+		- Automatic colors
+		- Added categories axis
+		- Added percentual axis
+		- Fix clipPaths collisions
 	</PackageReleaseNotes>
   </PropertyGroup>
 

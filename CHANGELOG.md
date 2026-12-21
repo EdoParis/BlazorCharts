@@ -6,6 +6,18 @@ Legend symbols:
 * 🟨 **Change**
 * 🟥 **Bug**
 
+## Version 3.4
+* 🟩 Added Grouped barcharts
+* 🟩 Added Stacked barcharts
+* 🟩 Added Fullstacked barcharts
+* 🟩 Added editable Threshold to barcharts and histogram
+* 🟩 Added marker shape Sparkle
+* 🟩 Automatic colors
+* 🟦 Added categories axis
+* 🟦 Added percentual axis
+* 🟥 Fix clipPaths collisions
+
+
 ## Version 3.3
 * 🟩 Added LegendStanding component
 * 🟩 Added FlipItems parameter to legends

@@ -7,14 +7,10 @@ Legend symbols:
 * 🟨 **Change**
 
 ## Short term
-* 🟩 FullStackedBar chart
-* 🟩 StackedBar chart
-* 🟩 GroupedBar chart
 * 🟩 Tornado chart
 * 🟩 Area chart
 * 🟩 StepArea chart
 * 🟩 DashedArea chart
-* 🟩 Categories axis
 
 ## Mid term
 * ⭐ Gantt chart

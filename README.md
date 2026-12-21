@@ -24,16 +24,18 @@ This way, to change visualizations, you simply assign the model to the other com
 
 ## Charts
 - Histogram
-- Vertical Barchart
-- Horizontal Barchart
-- Line chart
-- Step chart
-- Scatter chart
-- Bubble chart
+- Bar chart
 - Pie chart
 - Donut chart
 - Radar chart
 - PolarArea chart
+- Line chart
+- Step chart
+- Scatter chart
+- Bubble chart
+- GroupedBar chart
+- StackedBar chart
+- FullStackedBar chart
 
 ## Gauges
 - Horizontal gauge
@@ -169,6 +171,27 @@ This renders a fully interactive SVG linechart, scatterchart and stepchart, all 
     model.AddSerie("F4", Color.DodgerBlue, points4);
 }
 ```
+
+#### Multi-series barcharts example
+This renders a fully interactive SVG groupedbarchart, stackedbarchart and fullstackedbarchart, with vertical or horizontal layout all using the same datamodel.
+```
+<VerticalGroupedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+<VerticalStackedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+<VerticalFullStackedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+
+<HorizontalGroupedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+<HorizontalStackedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+<HorizontalFullStackedBarChart Theme="@Theme.Rounded" AspectRatio="@AspectRatios.Standard" Model="@model"/>
+
+@{
+    SeriesBargram model = new SeriesBargram("ModelTitle", "category-1", "category-2", "category-3");
+
+    model.AddSerie("serie-1", Color.LimeGreen, 10, 20, 30);
+    model.AddSerie("serie-2", Color.OrangeRed, 20, 40, 60);
+    model.AddCategory("category-4", 40, 80);
+}
+```
+
 
 #### Gauge example
 This renders a fully interactive SVG horizontal gauge, the breakpoints are optional.

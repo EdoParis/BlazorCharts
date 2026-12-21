@@ -30,14 +30,14 @@
             range = new Interval(Min, Max + categories.Length);
         }
 
-        public override IEnumerable<Tick> Ticks()
+        public override List<Tick> Ticks()
         {
             List<Tick> ticks = new List<Tick>();
 
             ticks.Add(new Tick()
             {
                 RelativePosition = 0,
-                IsMaster = true
+                IsNumeric = true
             });
 
             for (int i = 0; i < labels.Count; i++)
@@ -46,14 +46,13 @@
                 {
                     RelativePosition = (i + 0.5) / labels.Count,
                     Label = labels[i],
-                    OnlyLabel = true,
-                    IsMaster = true
+                    HasLabel = true
                 });
 
                 ticks.Add(new Tick()
                 {
                     RelativePosition = (i + 1.0) / labels.Count,
-                    IsMaster = true
+                    IsNumeric = true
                 });
             }
             return ticks;

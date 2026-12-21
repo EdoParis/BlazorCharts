@@ -42,7 +42,7 @@
         int tr = 0;
         foreach (Tick tick in Model.AxisR.Ticks())
         {
-            if (tick.IsMaster && tick.RelativePosition > 0)
+            if (tick.HasLabel && tick.RelativePosition > 0)
             {
                 if (Circular)
                 {

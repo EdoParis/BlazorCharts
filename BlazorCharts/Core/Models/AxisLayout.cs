@@ -173,9 +173,14 @@ namespace BlazorGraphs.Core
 
                     if (ShowTicks)
                     {
-                        int max_label_length = axis is CategoricAxis cat_axis ? (int)Math.Abs(Amplitude / cat_axis.LabelsCount) : 2 * TickSize * Int16.MaxValue;
+                        List<Tick> ticks = axis.Ticks();
 
-                        foreach (Tick tick in axis.Ticks())
+                        if (ticks is null || ticks.Count == 0)
+                            return;
+
+                        double labels_space = Math.Abs(Amplitude) / ticks.Count(t => t.HasLabel);
+
+                        foreach (Tick tick in ticks)
                         {
                             if (tick.IsStartTick && !ShowStartTick)
                                 continue;
@@ -183,7 +188,7 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            if (!tick.OnlyLabel)
+                            if (tick.IsNumeric)
                             {
                                 builder.OpenElement(sequence++, "line");
                                 builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
@@ -191,19 +196,19 @@ namespace BlazorGraphs.Core
                                 builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
                                 builder.AddAttribute(sequence++, "x1", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
                                 builder.AddAttribute(sequence++, "x2", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
-                                builder.AddAttribute(sequence++, "y1", IsTickInternal ? StartingPoint.Y - (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.Y);
-                                builder.AddAttribute(sequence++, "y2", IsTickInternal ? StartingPoint.Y : StartingPoint.Y + (tick.IsMaster ? TickSize : TickSize / 2));
+                                builder.AddAttribute(sequence++, "y1", IsTickInternal ? StartingPoint.Y - (tick.HasLabel ? TickSize : TickSize / 2) : StartingPoint.Y);
+                                builder.AddAttribute(sequence++, "y2", IsTickInternal ? StartingPoint.Y : StartingPoint.Y + (tick.HasLabel ? TickSize : TickSize / 2));
                                 builder.CloseElement();
                             }
 
-                            if (tick.IsMaster && !string.IsNullOrEmpty(tick.Label))
+                            if (tick.HasLabel)
                             {
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", (int)(StartingPoint.X + tick.RelativePosition * Amplitude));
                                 builder.AddAttribute(sequence++, "y", StartingPoint.Y);
                                 builder.AddAttribute(sequence++, "dy", IsLabelInternal ? "-1em" : "1em");
                                 builder.AddAttribute(sequence++, "style", $"font-size: {2 * TickSize}px; pointer-events: none; dominant-baseline: central; text-anchor: middle; fill: {Theme.TextColor?.ToHex() ?? CURRENT};");
-                                builder.AddContent(sequence++, StringUtils.Truncate(tick.Label, 2 * TickSize, max_label_length));
+                                builder.AddContent(sequence++, tick.IsNumeric ? tick.Label : StringUtils.TruncateEnd(tick.Label, 2 * TickSize, labels_space));
                                 builder.CloseElement();
                             }
                         }
@@ -276,7 +281,7 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            if (!tick.OnlyLabel)
+                            if (tick.IsNumeric)
                             {
                                 builder.OpenElement(sequence++, "line");
                                 builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
@@ -284,19 +289,19 @@ namespace BlazorGraphs.Core
                                 builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
                                 builder.AddAttribute(sequence++, "y1", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
                                 builder.AddAttribute(sequence++, "y2", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                                builder.AddAttribute(sequence++, "x1", IsTickInternal ? StartingPoint.X : StartingPoint.X - (tick.IsMaster ? TickSize : TickSize / 2));
-                                builder.AddAttribute(sequence++, "x2", IsTickInternal ? StartingPoint.X + (tick.IsMaster ? TickSize : TickSize / 2) : StartingPoint.X);
+                                builder.AddAttribute(sequence++, "x1", IsTickInternal ? StartingPoint.X : StartingPoint.X - (tick.HasLabel ? TickSize : TickSize / 2));
+                                builder.AddAttribute(sequence++, "x2", IsTickInternal ? StartingPoint.X + (tick.HasLabel ? TickSize : TickSize / 2) : StartingPoint.X);
                                 builder.CloseElement();
                             }
 
-                            if (tick.IsMaster)
+                            if (tick.HasLabel)
                             {
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", StartingPoint.X);
                                 builder.AddAttribute(sequence++, "y", (int)(StartingPoint.Y + tick.RelativePosition * Amplitude));
-                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? (IsTickInternal && !tick.OnlyLabel) ? "1em" : "0.5em" : (IsTickInternal || tick.OnlyLabel) ? "-0.5em" : "-1em");
+                                builder.AddAttribute(sequence++, "dx", IsLabelInternal ? (IsTickInternal && tick.IsNumeric) ? "1em" : "0.5em" : (IsTickInternal || !tick.IsNumeric) ? "-0.5em" : "-1em");
                                 builder.AddAttribute(sequence++, "style", $"font-size: {2 * TickSize}px; pointer-events: none; dominant-baseline: central; text-anchor: {(IsLabelInternal ? "start" : "end")}; fill: {Theme.TextColor?.ToHex() ?? CURRENT};");
-                                builder.AddContent(sequence++, tick.Label);
+                                builder.AddContent(sequence++, tick.IsNumeric ? tick.Label : (IsLabelInternal ? StringUtils.TruncateEnd(tick.Label, 2 * TickSize, 7 * TickSize) : StringUtils.TruncateStart(tick.Label, 2 * TickSize, 7 * TickSize)));
                                 builder.CloseElement();
                             }
                         }
@@ -397,20 +402,20 @@ namespace BlazorGraphs.Core
                             if (tick.IsEndTick && !ShowEndTick)
                                 continue;
 
-                            if (!tick.OnlyLabel)
+                            if (tick.IsNumeric)
                             {
                                 builder.OpenElement(sequence++, "line");
                                 builder.AddAttribute(sequence++, "stroke", Theme.AxisColor?.ToHex() ?? CURRENT);
                                 builder.AddAttribute(sequence++, "stroke-width", "1px");
                                 builder.AddAttribute(sequence++, "vector-effect", "non-scaling-stroke");
-                                builder.AddAttribute(sequence++, "x1", (int)(Center.X - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                                builder.AddAttribute(sequence++, "y1", (int)(Center.Y - (IsTickInternal ? Radius - (tick.IsMaster ? TickSize : TickSize / 2) : Radius) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                                builder.AddAttribute(sequence++, "x2", (int)(Center.X - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
-                                builder.AddAttribute(sequence++, "y2", (int)(Center.Y - (IsTickInternal ? Radius : Radius + (tick.IsMaster ? TickSize : TickSize / 2)) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "x1", (int)(Center.X - (IsTickInternal ? Radius - (tick.HasLabel ? TickSize : TickSize / 2) : Radius) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "y1", (int)(Center.Y - (IsTickInternal ? Radius - (tick.HasLabel ? TickSize : TickSize / 2) : Radius) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "x2", (int)(Center.X - (IsTickInternal ? Radius : Radius + (tick.HasLabel ? TickSize : TickSize / 2)) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
+                                builder.AddAttribute(sequence++, "y2", (int)(Center.Y - (IsTickInternal ? Radius : Radius + (tick.HasLabel ? TickSize : TickSize / 2)) * Math.Sin((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));
                                 builder.CloseElement();
                             }
 
-                            if (tick.IsMaster)
+                            if (tick.HasLabel)
                             {
                                 builder.OpenElement(sequence++, "text");
                                 builder.AddAttribute(sequence++, "x", (int)(Center.X - (IsLabelInternal ? Radius - 3 * TickSize : Radius + 3 * TickSize) * Math.Cos((StartingAngle + tick.RelativePosition * Amplitude) / 180 * Math.PI)));

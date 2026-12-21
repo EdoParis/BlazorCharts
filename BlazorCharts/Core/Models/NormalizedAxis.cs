@@ -63,7 +63,7 @@
             is_default = false;
         }
 
-        public override IEnumerable<Tick> Ticks()
+        public override List<Tick> Ticks()
         {
             List<Tick> ticks = new List<Tick>();
 
@@ -97,7 +97,8 @@
                             ticks.Add(new Tick()
                             {
                                 RelativePosition = tick_position,
-                                IsMaster = i == 0,
+                                IsNumeric = true,
+                                HasLabel = i == 0,
                                 Label = i == 0 ? tick_value.ToString("0%; -0%; 0%") : null
                             });
                             last_tick = tick_value;

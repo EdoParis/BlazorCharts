@@ -70,6 +70,7 @@
  @@{
      <span class="token keyword">private</span> <span class="token property">Gaugegram</span> model = <span class="token keyword">new</span> <span class="token class-name">Gaugegram</span>(0, 500, <span class="token string">"Gauge-1"</span>, <span class="token class-name">Color</span>.Navy);
      model.Value = 170;
+     model.<span class="token function">ApplyPalette</span>(<span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary)));
  
      <span class="token comment">//OPTIONAL: add breakpoints to set the gauge colors up to the desired value.</span>
      model.<span class="token function">AddBreakpoint</span>()

@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Components;
-using System.Drawing;
 using BlazorGraphs;
 
 namespace WebApp.Pages.Layout
@@ -8,12 +7,10 @@ namespace WebApp.Pages.Layout
     {
         private Theme theme;
         private Circulargram model;
-        private IColorStream palette;
         private Boolean flip_items;
 
         protected override void OnInitialized()
         {
-            palette = new RandomPalette(10);
             model = new Circulargram();
 
             for (int i = 0; i < 5; i++)
@@ -29,13 +26,12 @@ namespace WebApp.Pages.Layout
 
         private void OnSliceAdd()
         {
-            Color next_color = palette.Next();
-            model.Add(new Slice()
-            {
-                Label = $"S{model.SlicesCount + 1}",
-                Value = Math.Round(255 * next_color.GetBrightness()),
-                Color = next_color
-            });
+            model.Add($"S{model.SlicesCount + 1}", 100 + 25 * model.SlicesCount);
+        }
+
+        private void OnPaletteChange(IColorStream colorstream)
+        {
+            model.ApplyPalette(colorstream);
         }
     }
 }

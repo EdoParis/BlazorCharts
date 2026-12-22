@@ -48,6 +48,8 @@
                 <div class="row g-3">
                     <div class="col-6 col-form-label">Theme</div>
                     <div class="col-6"><ThemeSelect @bind-Value="@theme" /></div>
+                    <div class="col-6 col-form-label">Palette</div>
+                    <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange" /></div>
                     <div class="col-6 text-truncate">FlipItems</div>
                     <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@flip_items" /></div></div>
                     <div class="col-12">
@@ -95,10 +97,11 @@
  @@{
      <span class="token keyword">private</span> <span class="token property">Circulargram</span> model = <span class="token keyword">new</span> <span class="token class-name">Piegram</span>();
      <span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token keyword">new</span> <span class="token class-name">RandomPalette</span>();
+     model.<span class="token function">ApplyPalette</span>(palette);
 
      @foreach (Slice slice in model)
      {
- <text> model.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Slice</span>(<span class="token string">"@slice.Label"</span>, @slice.Value, palette.<span class="token function">Next</span>());
+ <text> model.<span class="token function">Add</span>(<span class="token string">"@slice.Label"</span>, @slice.Value);
  </text>
      }
  }

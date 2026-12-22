@@ -86,10 +86,11 @@
  @@{
      <span class="token keyword">private</span> <span class="token property">Circulargram</span> model = <span class="token keyword">new</span> <span class="token class-name">Circulargram</span>();
      <span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary));
+     model.<span class="token function">ApplyPalette</span>(palette);
 
      @foreach (Slice slice in model)
      {
- <text> model.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Slice</span>(<span class="token string">"@slice.Label"</span>, @slice.Value, palette.<span class="token function">Next</span>());
+ <text> model.<span class="token function">Add</span>(<span class="token string">"@slice.Label"</span>, @slice.Value);
  </text>
      }
  }

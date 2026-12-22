@@ -103,8 +103,8 @@
      };
  
      <span class="token comment">//Fill model with data.</span>
-     <span class="token keyword">private</span> <span class="token property">IColorStream</span> palette = <span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary));
      <span class="token keyword">private</span> <span class="token property">Bubblegram</span> bubblegram = <span class="token keyword">new</span> <span class="token class-name">Bubblegram</span>(<span class="token string">"X1"</span>, <span class="token string">"Y1"</span>);
+     bubblegram.<span class="token function">ApplyPalette</span>(<span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary)));
  
      <span class="token class-name">List</span>&lt<span class="token class-name">Bubblepoint</span>&gt bubbles1 = <span class="token keyword">new</span>();
      <span class="token class-name">List</span>&lt<span class="token class-name">Bubblepoint</span>&gt bubbles2 = <span class="token keyword">new</span>();
@@ -115,8 +115,8 @@
          bubbles2.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Bubblepoint</span>(){ X = i, Y = 2 * i, Value = 10 + i});
      }
  
-     bubblegram.<span class="token function">AddSerie</span>(<span class="token string">"Bubbles1"</span>, palette.<span class="token function">Next</span>(), bubbles1);
-     bubblegram.<span class="token function">AddSerie</span>(<span class="token string">"Bubbles2"</span>, palette.<span class="token function">Next</span>(), bubbles2);
+     bubblegram.<span class="token function">AddSerie</span>(<span class="token string">"Bubbles1"</span>, bubbles1);
+     bubblegram.<span class="token function">AddSerie</span>(<span class="token string">"Bubbles2"</span>, bubbles2);
  }
                             </code>
                         </pre>

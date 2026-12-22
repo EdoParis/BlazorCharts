@@ -42,7 +42,7 @@
             <div class="col col-sm-6 col-lg-4 col-12">
                 <div class="row g-3">
                     <div class="col-6">
-                        <VerticalGauge Model="@model1"
+                        <VerticalGauge Model="@model"
                                        Theme="@theme" 
                                        Reverse="@reverse"/>
                     </div>
@@ -52,12 +52,16 @@
                             <ThemeSelect @bind-Value="@theme" />
                         </p>
                         <p>
+                            <label>Palette</label>
+                            <PaletteSelect ValueChanged="OnPaletteChange" />
+                        </p>
+                        <p>
                             <label>Color</label>
-                            <input type="color" class="form-control form-control-color w-100" value="@(model1.Color.ToHex())" @onchange="OnColorChanged" />
+                            <input type="color" class="form-control form-control-color w-100" value="@(model.Color.ToHex())" @onchange="OnColorChanged" />
                         </p>
                         <p>
                             <label>Value</label>
-                            <input type="number" class="form-control form-control-color w-100" value="@(model1.Value)" @onchange="OnValueChanged" />
+                            <input type="number" class="form-control form-control-color w-100" value="@(model.Value)" @onchange="OnValueChanged" />
                         </p>
                         <p class="d-flex">
                             <label>Reverse</label>
@@ -94,10 +98,11 @@
      };
      model.<span class="token function">AddBreakpoint</span>()
      {
-         Value = 500,
+         Value = 400,
          Color = <span class="token class-name">Color</span>.Red,
          Label = <span class="token string">"LV-3"</span>
      };
+     model.<span class="token function">AddBreakpoint</span>(<span class="token string">"LV-4"</span>, 500); <span class="token comment">//The color is not specified, so it will be chosen from the internal palette of the model</span>
  }
                         </code>
                     </pre>

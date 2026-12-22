@@ -10,43 +10,48 @@ namespace WebApp.Pages.Gauges
         private Random random;
         private Double last_threshold;
         private Boolean reverse;
-        private Gaugegram model1;
+        private Gaugegram model;
 
         protected override void OnInitialized()
         {
             random = new Random();
-            model1 = new Gaugegram(0, 1000, null, Color.RoyalBlue);
-            model1.Value = 800;
+            model = new Gaugegram(0, 1000, null, Color.RoyalBlue);
+            model.Value = 800;
         }
 
         private void OnGaugeClear()
         {
-            model1?.Clear();
+            model?.Clear();
             last_threshold = default;
+        }
+
+        private void OnPaletteChange(IColorStream colorstream)
+        {
+            model.ApplyPalette(colorstream);
         }
 
         private void OnColorChanged(ChangeEventArgs e)
         {
-            if (model1 is null)
+            if (model is null)
                 return;
 
-            model1.Color = ColorTranslator.FromHtml(e?.Value?.ToString());
+            model.Color = ColorTranslator.FromHtml(e?.Value?.ToString());
         }
 
         private void OnValueChanged(ChangeEventArgs e)
         {
-            if (model1 is null)
+            if (model is null)
                 return;
 
             if (double.TryParse(e?.Value?.ToString(), out double new_value))
             {
-                model1.Value = new_value;
+                model.Value = new_value;
             }
         }
 
         private void OnBreakPointAdd()
         {
-            if (model1 is null)
+            if (model is null)
                 return;
 
             if (last_threshold >= 1000)
@@ -57,14 +62,7 @@ namespace WebApp.Pages.Gauges
             if (last_threshold > 1000)
                 last_threshold = 1000;
 
-            model1.AddBreakpoint(new Breakpoint()
-            {
-                Label = $"Level-{model1.BreakPointsCount + 1}",
-                Value = last_threshold,
-                Color = Color.FromArgb((int)(50 + 200 * random.NextDouble()),
-                                       (int)(50 + 200 * random.NextDouble()),
-                                       (int)(50 + 200 * random.NextDouble()))
-            });
+            model.AddBreakpoint($"Level-{model.BreakPointsCount + 1}", last_threshold);
         }
     }
 }

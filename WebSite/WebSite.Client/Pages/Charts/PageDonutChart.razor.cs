@@ -1,29 +1,24 @@
-﻿using Microsoft.AspNetCore.Components;
-using System.Drawing;
-using BlazorGraphs;
+﻿using BlazorGraphs;
+using Microsoft.AspNetCore.Components;
 
 namespace WebApp.Pages.Charts
 {
     public partial class PageDonutChart : ComponentBase
     {
         private Circulargram model;
-        private IColorStream colorstream;
         private Random random;
         private Theme theme;
-        private Color next_color;
-        private bool percentage;
+        private Boolean percentage;
 
         protected override void OnInitialized()
         {
             random = new Random();
-            colorstream = new RandomPalette();
             model = new Circulargram();
-            model.Add(new Slice("S1", 5, Color.Purple));
-            model.Add(new Slice("S2", 30, Color.OrangeRed));
-            model.Add(new Slice("S3", 5, Color.Gold));
-            model.Add(new Slice("S4", 40, Color.Aqua));
-            model.Add(new Slice("S5", 15, Color.DodgerBlue));
-            next_color = Color.MediumOrchid;
+            model.Add("S1", 5);
+            model.Add("S2", 30);
+            model.Add("S3", 5);
+            model.Add("S4", 40);
+            model.Add("S5", 15);
         }
 
         private void OnChartClear()
@@ -33,13 +28,12 @@ namespace WebApp.Pages.Charts
 
         private void OnSliceAdd()
         {
-            model.Add(new Slice()
-            {
-                Label = $"S{model.SlicesCount + 1}",
-                Value = Math.Round(90 * random.NextDouble() + 10),
-                Color = next_color
-            });
-            next_color = colorstream.Next();
+            model.Add($"S{model.SlicesCount + 1}", Math.Round(90 * random.NextDouble() + 10));
+        }
+
+        private void OnPaletteChange(IColorStream colorstream)
+        {
+            model.ApplyPalette(colorstream);
         }
 
         private void OnSliceClick(Slice slice)

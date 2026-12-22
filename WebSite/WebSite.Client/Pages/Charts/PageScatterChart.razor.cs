@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Components;
-using System.Drawing;
-using BlazorGraphs;
+﻿using BlazorGraphs;
+using Microsoft.AspNetCore.Components;
 
 namespace WebApp.Pages.Charts
 {
@@ -9,14 +8,12 @@ namespace WebApp.Pages.Charts
         private Cartesiangram model;
         private Theme theme;
         private Random random;
-        private Color line_color;
         private Double aspectratio;
 
         protected override void OnInitialized()
         {
             random = new Random();
             aspectratio = AspectRatios.Square;
-            line_color = Color.MediumVioletRed;
             model = new Cartesiangram("AxisX", "AxisY");
             List<Datapoint> points1 = new();
             List<Datapoint> points2 = new();
@@ -33,11 +30,11 @@ namespace WebApp.Pages.Charts
                 points5.Add(new Datapoint() { X = 10 + 2 * i, Y = (i + 5) * (i + 5) });
             }
 
-            model.AddSerie("Fn-1", Color.LimeGreen, points1);
-            model.AddSerie("Fn-2", Color.OrangeRed, points2);
-            model.AddSerie("Fn-3", Color.CadetBlue, points3);
-            model.AddSerie("Fn-4", Color.DodgerBlue, points4);
-            model.AddSerie("Fn-5", Color.MediumOrchid, points5);
+            model.AddSerie("Fn-1", points1);
+            model.AddSerie("Fn-2", points2);
+            model.AddSerie("Fn-3", points3);
+            model.AddSerie("Fn-4", points4);
+            model.AddSerie("Fn-5", points5);
         }
 
         private void OnChartClear()
@@ -63,11 +60,12 @@ namespace WebApp.Pages.Charts
                     Y = offset_y + 25 * random.NextDouble() 
                 });
             }
-            model.AddSerie($"Fn-{model.SeriesCount + 1}", line_color, points);
+            model.AddSerie($"Fn-{model.SeriesCount + 1}", points);
+        }
 
-            line_color = Color.FromArgb((int)(50 + 200 * random.NextDouble()),
-                                        (int)(50 + 200 * random.NextDouble()),
-                                        (int)(50 + 200 * random.NextDouble()));
+        private void OnPaletteChange(IColorStream colorstream)
+        {
+            model.ApplyPalette(colorstream);
         }
 
         private void OnPointClick(PointEventArgs args)

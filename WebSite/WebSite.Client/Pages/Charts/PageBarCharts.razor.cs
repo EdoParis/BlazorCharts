@@ -7,44 +7,44 @@ namespace WebApp.Pages.Charts
 {
     public partial class PageBarCharts : ComponentBase
     {
-        private Bargram model1;
+        private Bargram model;
         private Random random;
         private Theme theme;
-        private double offset;
-        private double aspectratio;
+        private Double offset;
+        private Double aspectratio;
 
         protected override void OnInitialized()
         {
             random = new Random();
             aspectratio = AspectRatios.Square;
             offset = Math.Round(50 * (2 * random.NextDouble() - 1));
-            model1 = new Bargram("Axis-2", Color.MediumPurple, Color.CadetBlue);
+            model = new Bargram("Axis-2", Color.MediumPurple, Color.CadetBlue);
 
             for (int i = 0; i < 10; i++)
             {
-                model1.Add(new Bar()
+                model.Add(new Bar()
                 {
                     Label = DateOnly.FromDateTime(DateTime.Now).AddDays(i).ToString("dd/MM"),
-                    Value = Math.Round(offset * Math.Cos(model1.BarsCount / 3d))
+                    Value = Math.Round(offset * Math.Cos(model.BarsCount / 3d))
                 });
             }
         }
 
         private void OnChartClear()
         {
-            model1?.Clear();
+            model?.Clear();
             offset = Math.Round(50 * (2 * random.NextDouble() - 1));
         }
 
         private void OnBarAdd()
         {
-            if (model1 is null)
+            if (model is null)
                 return;
 
-            model1.Add(new Bar()
+            model.Add(new Bar()
             {
-                Value = Math.Round(offset * Math.Cos(model1.BarsCount / 3d)),
-                Label = DateOnly.FromDateTime(DateTime.Now).AddDays(model1.BarsCount).ToString("dd/MM")
+                Value = Math.Round(offset * Math.Cos(model.BarsCount / 3d)),
+                Label = DateOnly.FromDateTime(DateTime.Now).AddDays(model.BarsCount).ToString("dd/MM")
             });
         }
 

@@ -138,8 +138,8 @@
  
  @@{
      <span class="token keyword">private</span> <span class="token property">SeriesBargram</span> model = <span class="token keyword">new</span> <span class="token class-name">SeriesBargram</span>(<span class="token string">"Title-chart"</span>, <span class="token string">"group-1"</span>, <span class="token string">"group-2"</span>, <span class="token string">"group-3"</span>, <span class="token string">"group-4"</span>);
-     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-1"</span>, 5, 10, 15, 20);
-     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-2"</span>, 10, 15, 20, 25);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-1"</span>, <span class="token class-name">Color</span>.Blue, 5, 10, 15, 20);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"serie-2"</span>, 10, 15, 20, 25); <span class="token comment">//The color is not specified, so it will be chosen from the internal palette of the model</span>
      model.<span class="token function">AddCategory</span>(<span class="token string">"group-5"</span>, 30, 35);
  
      <span class="token keyword">private</span> <span class="token keyword">void</span> <span class="token function">OnClickHandler</span>(<span class="token class-name">BarEventArgs</span> e)

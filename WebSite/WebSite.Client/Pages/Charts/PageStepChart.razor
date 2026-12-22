@@ -70,6 +70,8 @@
                 <div class="row g-3">
                     <div class="col-6 col-form-label">Theme</div>
                     <div class="col-6"><ThemeSelect @bind-Value="@theme" /></div>
+                    <div class="col-6 col-form-label">Palette</div>
+                    <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange" /></div>
                     <div class="col-6 col-form-label">Aspect ratio</div>
                     <div class="col-6">
                         <select class="form-select" @bind="@aspectratio">
@@ -85,12 +87,6 @@
                             <option value="@AspectRatios.Extralarge">@nameof(AspectRatios.Extralarge)</option>
                         </select>
                     </div>
-                    <div class="col-6 col-form-label">Title X</div>
-                    <div class="col-6"><input type="text" class="form-control" value="@(model?.TitleX)" @onchange="@((e) => model.TitleX = e?.Value?.ToString())" /></div>
-                    <div class="col-6 col-form-label">Title Y</div>
-                    <div class="col-6"><input type="text" class="form-control" value="@(model?.TitleY)" @onchange="@((e) => model.TitleY = e?.Value?.ToString())" /></div>
-                    <div class="col-6 col-form-label">Next color</div>
-                    <div class="col-6"><input type="color" class="form-control form-control-color w-100" value="@(line_color.ToHex())" @onchange="@((e) => line_color = ColorTranslator.FromHtml(e?.Value?.ToString()))" /></div>
                     <div class="col-6">Hide points</div>
                     <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@hidepoints" /></div></div>
                     <div class="col-12">
@@ -120,15 +116,18 @@
  
      <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points1 = <span class="token keyword">new</span>();
      <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points2 = <span class="token keyword">new</span>();
+     <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points3 = <span class="token keyword">new</span>();
  
      <span class="token keyword">for</span> (<span class="token variable">int</span> i = 0; i &lt 10; i++)
      {
          points1.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = i });
          points2.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = 2 * i});
+         points3.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = 3 * i});
      }
  
      model.<span class="token function">AddSerie</span>(<span class="token string">"Line1"</span>, <span class="token class-name">Color</span>.Red, points1);
      model.<span class="token function">AddSerie</span>(<span class="token string">"Line2"</span>, <span class="token class-name">Color</span>.Blue, points2);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"Line3"</span>, points3); <span class="token comment">//The color is not specified, so it will be chosen from the internal palette of the model</span>
 
      <span class="token keyword">private</span> <span class="token keyword">void</span> <span class="token function">OnPointClickHandler</span>(<span class="token class-name">PointEventArgs</span> args)
      {

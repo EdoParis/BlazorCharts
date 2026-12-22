@@ -1,23 +1,20 @@
 ﻿using BlazorGraphs;
 using Microsoft.AspNetCore.Components;
-using System.Drawing;
 
 namespace WebApp.Pages.Charts
 {
     public partial class PageLineChart : ComponentBase
     {
         private Cartesiangram model;
-        private Random random;
         private Theme theme;
-        private Color line_color;
-        private bool hidepoints;
-        private double aspectratio;
+        private Random random;
+        private Double aspectratio;
+        private Boolean hidepoints;
 
         protected override void OnInitialized()
         {
             random = new Random();
             aspectratio = AspectRatios.Square;
-            line_color = Color.MediumVioletRed;
             model = new Cartesiangram("AxisX", "AxisY");
             List<Datapoint> points1 = new();
             List<Datapoint> points2 = new();
@@ -34,11 +31,11 @@ namespace WebApp.Pages.Charts
                 points5.Add(new Datapoint() { X = 10 + 2 * i, Y = (i + 5) * (i + 5) });
             }
 
-            model.AddSerie("Fn-1", Color.LimeGreen, points1);
-            model.AddSerie("Fn-2", Color.OrangeRed, points2);
-            model.AddSerie("Fn-3", Color.CadetBlue, points3);
-            model.AddSerie("Fn-4", Color.DodgerBlue, points4);
-            model.AddSerie("Fn-5", Color.MediumOrchid, points5);
+            model.AddSerie("Fn-1", points1);
+            model.AddSerie("Fn-2", points2);
+            model.AddSerie("Fn-3", points3);
+            model.AddSerie("Fn-4", points4);
+            model.AddSerie("Fn-5", points5);
         }
 
         private void OnChartClear()
@@ -60,16 +57,17 @@ namespace WebApp.Pages.Charts
             {
                 points.Add(new Datapoint() { X = 2 * i + offset_x, Y = (i + offset_y) * (i + offset_y) });
             }
-            model.AddSerie($"Fn-{model.SeriesCount + 1}", line_color, points);
-
-            line_color = Color.FromArgb((int)(50 + 200 * random.NextDouble()),
-                                        (int)(50 + 200 * random.NextDouble()),
-                                        (int)(50 + 200 * random.NextDouble()));
+            model.AddSerie($"Fn-{model.SeriesCount + 1}", points);
         }
 
         private void OnPointClick(PointEventArgs args)
         {
             Console.WriteLine($"Clicked point of serie {args.Serie} with coordinates ({args.Point.X} | {args.Point.Y})");
+        }
+
+        private void OnPaletteChange(IColorStream colorstream)
+        {
+            model.ApplyPalette(colorstream);
         }
 
         private void OnSerieClick(SerieEventArgs args)

@@ -43,14 +43,16 @@
                 <div class="row g-3">
                     <div class="col-6 col-form-label">Theme</div>
                     <div class="col-6"><ThemeSelect @bind-Value="@theme" /></div>
+                    <div class="col-6 col-form-label">Palette</div>
+                    <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange" /></div>
                     <div class="col-6 col-form-label">Color</div>
-                    <div class="col-6"><input type="color" class="form-control form-control-color w-100" value="@(model1.Color.ToHex())" @onchange="OnColorChanged" /></div>
+                    <div class="col-6"><input type="color" class="form-control form-control-color w-100" value="@(model.Color.ToHex())" @onchange="OnColorChanged" /></div>
                     <div class="col-6 col-form-label">Value</div>
-                    <div class="col-6"><input type="number" class="form-control form-control-color w-100" value="@(model1.Value)" @onchange="OnValueChanged" /></div>
+                    <div class="col-6"><input type="number" class="form-control form-control-color w-100" value="@(model.Value)" @onchange="OnValueChanged" /></div>
                     <div class="col-6">Reverse</div>
                     <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@reverse" /></div></div>
                     <div class="col-12">
-                        <HorizontalGauge Model="@model1"
+                        <HorizontalGauge Model="@model"
                                          Theme="@theme" 
                                          Reverse="@reverse"/>
                     </div>
@@ -84,10 +86,11 @@
      };
      model.<span class="token function">AddBreakpoint</span>()
      {
-         Value = 500,
+         Value = 400,
          Color = <span class="token class-name">Color</span>.Red,
          Label = <span class="token string">"LV-3"</span>
      };
+     model.<span class="token function">AddBreakpoint</span>(<span class="token string">"LV-4"</span>, 500); <span class="token comment">//The color is not specified, so it will be chosen from the internal palette of the model</span>
  }
                         </code>
                     </pre>

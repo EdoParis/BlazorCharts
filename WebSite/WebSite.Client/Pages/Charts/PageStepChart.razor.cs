@@ -10,6 +10,7 @@ namespace WebApp.Pages.Charts
         private Random random;
         private Double aspectratio;
         private Boolean hidepoints;
+        private Boolean dashedlines;
 
         protected override void OnInitialized()
         {

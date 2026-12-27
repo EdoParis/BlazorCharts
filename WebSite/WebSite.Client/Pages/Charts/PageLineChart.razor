@@ -32,6 +32,11 @@
                     <td>Hide the line's datapoints</td>
                 </tr>
                 <tr>
+                    <td>DashedLines</td>
+                    <td class="font-monospace"><span class="token property">Boolean</span></td>
+                    <td>Draw the lines with dashes</td>
+                </tr>
+                <tr>
                     <td>AspectRatio</td>
                     <td class="font-monospace"><span class="token property">Double</span></td>
                     <td>Define the width/height ratio of the chart</td>
@@ -89,10 +94,13 @@
                     </div>
                     <div class="col-6">Hide points</div>
                     <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@hidepoints" /></div></div>
+                    <div class="col-6">Dashed lines</div>
+                    <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@dashedlines" /></div></div>
                     <div class="col-12">
                         <LineChart Model="@model"
                                    Theme="@theme"
-                                   HidePoints="@hidepoints" 
+                                   HidePoints="@hidepoints"
+                                   DashedLines="@dashedlines"
                                    AspectRatio="@aspectratio" 
                                    OnPointClick="OnPointClick" 
                                    OnSerieClick="OnSerieClick"/>
@@ -107,7 +115,8 @@
                         <code>
  &lt<span class="token tag bold">LineChart</span> <span class="token property bold">Model</span><span class="token string">="</span>@@model<span class="token string">"</span> 
         <span class="token property bold">AspectRatio</span><span class="token string">="</span><span class="token class-name">AspectRatios</span>.Square<span class="token string">"</span>
-        <span class="token property bold">HidePoints</span><span class="token string">="</span>false<span class="token string">"</span>
+        <span class="token property bold">HidePoints</span><span class="token string">="</span>@hidepoints<span class="token string">"</span>
+        <span class="token property bold">DashedLines</span><span class="token string">="</span>@dashedlines<span class="token string">"</span>
         <span class="token property bold">OnPointClick</span><span class="token string">="</span><span class="token function">OnPointClickHandler</span><span class="token string">"</span>
         <span class="token property bold">OnSerieClick</span><span class="token string">="</span><span class="token function">OnSerieClickHandler</span><span class="token string">"</span>/&gt
  

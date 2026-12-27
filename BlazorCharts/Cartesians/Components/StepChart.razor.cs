@@ -9,6 +9,7 @@ namespace BlazorGraphs.Components
         [Parameter] public Theme Theme { get; set; }
         [Parameter] public Double AspectRatio { get; set; } = AspectRatios.Square;
         [Parameter] public Boolean HidePoints { get; set; }
+        [Parameter] public Boolean DashedLines { get; set; }
         [Parameter] public Cartesiangram Model { get; set; }
         [Parameter] public EventCallback<SerieEventArgs> OnSerieClick { get; set; }
         [Parameter] public EventCallback<PointEventArgs> OnPointClick { get; set; }

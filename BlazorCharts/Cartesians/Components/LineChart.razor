@@ -38,6 +38,7 @@
                           stroke-linejoin="round"
                           stroke-linecap="round"
                           vector-effect="non-scaling-stroke"
+                          stroke-dasharray="@(DashedLines ? 5 : 0)"
                           @onclick="async () => await OnSerieClick.InvokeAsync(new SerieEventArgs(serie))"
                           @onpointerenter="() => OnSerieEnter(serie)"
                           @onpointerleave="() => LayoutTooltip.Hide()">

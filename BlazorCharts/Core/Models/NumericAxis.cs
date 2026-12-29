@@ -2,14 +2,14 @@
 {
     internal class NumericAxis : AxisBase
     {
-        private readonly int multiple;
+        private readonly int multiple_base;
         private bool is_default;
 
         public NumericAxis()
         {
             range = default;
             is_default = true;
-            multiple = 5;
+            multiple_base = 5;
         }
 
         public NumericAxis(double min, double max) : this()
@@ -67,17 +67,22 @@
         {
             List<Tick> ticks = new List<Tick>();
 
-            if (Max != Min)
+            if (Size != 0)
             {
-                int step = (int)(Size / multiple);
+                double magnitude = Math.Floor(Math.Log10(Size));
+                double multiple = multiple_base * Math.Pow(10, magnitude - 1);
+                double step = Size / multiple_base;
 
-                if (step % multiple > multiple / 2)
-                    step = step - step % multiple + multiple;
-                else
-                    step = step - step % multiple;
+                if (step % multiple != 0)
+                {
+                    if (step % multiple > multiple / 2)
+                        step = step - step % multiple + multiple;
+                    else
+                        step = step - step % multiple;
+                }
 
                 if (step <= 0)
-                    step = 1;
+                    step = Math.Pow(10, magnitude) / multiple_base;
 
                 double ending_ticks = Max;
                 double starting_ticks = Min < 0 ? Min - Min % step - step : 
@@ -87,9 +92,9 @@
                 {
                     double? last_tick = null;
 
-                    for (int i = 0; i < multiple; i++)
+                    for (int i = 0; i < multiple_base; i++)
                     {
-                        double tick_value = t + i * step / multiple;
+                        double tick_value = t + i * step / multiple_base;
                         double tick_position = (tick_value - Min) / Size;
 
                         if (tick_value != last_tick && range.Contains(tick_value))
@@ -99,7 +104,7 @@
                                 RelativePosition = tick_position,
                                 IsNumeric = true,
                                 HasLabel = i == 0,
-                                Label = i == 0 ? tick_value.ToString("0.###; -0.###; 0.###") : null
+                                Label = i == 0 ? tick_value.ToString("0.####; -0.####; 0.####") : null
                             });
                             last_tick = tick_value;
                         }

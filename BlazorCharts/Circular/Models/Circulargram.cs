@@ -7,17 +7,17 @@ namespace BlazorGraphs
     {
         private IColorStream palette;
         private List<Slice> slices;
-        internal NumericAxis AxisR { get; private set; }
-        internal bool IsEmpty { get; private set; }
-        public double Total { get; private set; }
-        public int SlicesCount { get => slices?.Count ?? default; }
-        public string Title { get; set; }
+        internal RadialAxis AxisR { get; private set; }
+        internal Boolean IsEmpty { get; private set; }
+        public Double Total { get; private set; }
+        public Int32 SlicesCount { get => slices?.Count ?? default; }
+        public String Title { get; set; }
 
         public Circulargram(string title = null)
         {
             palette = Palettes.Primary;
             slices = new List<Slice>();
-            AxisR = new NumericAxis();
+            AxisR = new RadialAxis();
             Total = default;
             Title = title;
             IsEmpty = true;
@@ -45,9 +45,8 @@ namespace BlazorGraphs
         public void Add(Slice slice)
         {
             ExceptionUtils.ThrowIfInvalid(slice);
+            AxisR.Include(slice.Value);
             slices.Add(slice);
-            AxisR.Include(0);
-            AxisR.Include((int)(slice.Value / 25 + 1) * 25);
             Total += slice.Value;
             IsEmpty = Total == 0;
         }

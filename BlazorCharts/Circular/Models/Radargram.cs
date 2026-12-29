@@ -7,17 +7,17 @@ namespace BlazorGraphs
     public class Radargram : IEnumerable<Rating>, ILegend
     {
         private List<Rating> Data;
-        internal NumericAxis AxisR { get; private set; }
-        internal bool IsEmpty { get; private set; }
+        internal RadialAxis AxisR { get; private set; }
+        internal Boolean IsEmpty { get; private set; }
         public Color Color { get; set; }
-        public string Title { get; private set; }
-        public int Categories { get => Data?.Count ?? default; }
+        public String Title { get; set; }
+        public Int32 Categories { get => Data?.Count ?? default; }
 
         public Radargram(string title, Color color)
         {
             Data = new();
             Color = color;
-            AxisR = new NumericAxis();
+            AxisR = new RadialAxis();
             Title = title;
             IsEmpty = true;
         }
@@ -33,8 +33,7 @@ namespace BlazorGraphs
         {
             ExceptionUtils.ThrowIfInvalid(rating);
             Data.Add(rating);
-            AxisR.Include(0);
-            AxisR.Include((int)(rating.Value / 25 + 1) * 25);
+            AxisR.Include(rating.Value);
             IsEmpty = false;
         }
 

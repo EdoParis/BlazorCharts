@@ -7,7 +7,7 @@ namespace BlazorGraphs
     public class Bargram : IEnumerable<Bar>, ILegend
     {
         private List<Bar> bars;
-        internal CategoricAxis BinAxis { get; private set; }
+        internal DiscreteAxis BinAxis { get; private set; }
         internal NumericAxis ValAxis { get; private set; }
         internal Boolean IsEmpty { get; private set; }
         public String Title { get; set; }
@@ -20,7 +20,7 @@ namespace BlazorGraphs
         {
             bars = new List<Bar>();
             ValAxis = new NumericAxis();
-            BinAxis = new CategoricAxis();
+            BinAxis = new DiscreteAxis();
             PrimaryColor = color;
             SecondaryColor = color;
             Threshold = null;
@@ -32,7 +32,7 @@ namespace BlazorGraphs
         {
             bars = new List<Bar>();
             ValAxis = new NumericAxis();
-            BinAxis = new CategoricAxis();
+            BinAxis = new DiscreteAxis();
             PrimaryColor = primary_color;
             SecondaryColor = secondary_color;
             Threshold = null;

@@ -9,7 +9,7 @@ namespace BlazorGraphs
         private List<Serie<Bar>> series;
         private List<Double> positive_cumulative;
         private List<Double> negative_cumulative;
-        internal CategoricAxis CategoryAxis { get; private set; }
+        internal DiscreteAxis CategoryAxis { get; private set; }
         internal NumericAxis GroupedAxis { get; private set; }
         internal NumericAxis StackedAxis { get; private set; }
         internal NormalizedAxis PercentAxis { get; private set; }
@@ -25,7 +25,7 @@ namespace BlazorGraphs
             positive_cumulative = new List<double>();
             negative_cumulative = new List<double>();
             series = new List<Serie<Bar>>();
-            CategoryAxis = new CategoricAxis();
+            CategoryAxis = new DiscreteAxis();
             GroupedAxis = new NumericAxis();
             StackedAxis = new NumericAxis();
             PercentAxis = new NormalizedAxis();

@@ -1,12 +1,12 @@
 ﻿namespace BlazorGraphs.Core
 {
-    internal class CategoricAxis : AxisBase
+    internal class DiscreteAxis : AxisBase
     {
         private readonly List<String> labels;
         public IEnumerable<String> Labels { get => labels.AsReadOnly(); }
         public Int32 LabelsCount { get => labels?.Count ?? default; }
 
-        public CategoricAxis()
+        public DiscreteAxis()
         {
             range = new Interval(0, 0);
             labels = new List<String>();

@@ -65,6 +65,7 @@ a {
 
 .spin-animation {
     animation: spin infinite 2s linear;
+    display: inline-flex;
 }
 
 .fadein-animation {

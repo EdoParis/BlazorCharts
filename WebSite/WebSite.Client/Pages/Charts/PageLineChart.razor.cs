@@ -50,13 +50,13 @@ namespace WebApp.Pages.Charts
                 return;
 
             List<Datapoint> points = new();
-            int n_points = (int)(10 + 10 * random.NextDouble());
-            int offset_x = (int)(10 * random.NextDouble());
-            int offset_y = (int)(10 * random.NextDouble());
+            int n_points = 20;
+            int offset_x = -20;
+            int offset_y = (int)(-20 + 40 * random.NextDouble());
 
             for (int i = 0; i < n_points; i++)
             {
-                points.Add(new Datapoint() { X = 2 * i + offset_x, Y = (i + offset_y) * (i + offset_y) });
+                points.Add(new Datapoint() { X = 2 * i + offset_x, Y = (offset_y + i) * (offset_y + i) });
             }
             model.AddSerie($"Fn-{model.SeriesCount + 1}", points);
         }

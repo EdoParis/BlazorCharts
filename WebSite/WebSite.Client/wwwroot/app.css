@@ -43,6 +43,22 @@ a {
     height: stretch !important;
 }
 
+.timeline-item {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+    .timeline-item::before {
+        background-color: var(--bs-border-color-translucent);
+        content: "";
+        width: 1px;
+        display: block;
+        position: absolute;
+        top: 0px;
+        bottom: 0px;
+        left: 0.5em;
+    }
+
 .pulse-animation {
     animation: pulse alternate infinite 0.5s ease-in-out;
 }

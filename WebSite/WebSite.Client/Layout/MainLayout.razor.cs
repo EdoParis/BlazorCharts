@@ -23,12 +23,13 @@ namespace WebApp.Layout
             if (string.IsNullOrEmpty(current_url))
                 return PageEnum.Home;
 
+            string[] url_splits = current_url.Split('/', StringSplitOptions.TrimEntries);
+            string last_url_split = url_splits[url_splits.Length - 1];
+
             foreach (PageEnum page in Enum.GetValues<PageEnum>())
             {
-                if (current_url.EndsWith(page.ToString(), StringComparison.OrdinalIgnoreCase))
-                {
+                if (string.Equals(last_url_split, page.ToString(), StringComparison.OrdinalIgnoreCase))
                     return page;
-                }
             }
             return PageEnum.Home;
         }

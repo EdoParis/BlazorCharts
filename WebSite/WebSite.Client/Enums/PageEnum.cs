@@ -5,6 +5,7 @@
         Home,
         LineChart,
         StepChart,
+        SplineChart,
         ScatterChart,
         BubbleChart,
         PieChart,

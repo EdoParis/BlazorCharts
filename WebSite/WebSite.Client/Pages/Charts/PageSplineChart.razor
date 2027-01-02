@@ -1,0 +1,159 @@
+﻿@page "/charts/splinechart"
+
+<PageTitle>SplineChart</PageTitle>
+
+<h3>Splinechart</h3>
+<p>
+    A spline plot is a type of graph that displays information as a series of data points called "markers."
+    The measurement points are arranged (typically by their x-axis value) and joined by cubic lines, 
+    so that adjacent lines share the same tangent at their common endpoints.
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tr>
+                    <th>Property</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Theme</td>
+                    <td class="font-monospace"><span class="token keyword">Theme</span><a class="bi-arrow-90deg-right px-2" href="layout/themes"></a></td>
+                    <td>Chart customization colors</td>
+                </tr>
+                <tr>
+                    <td>Model</td>
+                    <td class="font-monospace"><span class="token keyword">Cartesiangram</span></td>
+                    <td>Data model</td>
+                </tr>
+                <tr>
+                    <td>HidePoints</td>
+                    <td class="font-monospace"><span class="token property">Boolean</span></td>
+                    <td>Hide the line's datapoints</td>
+                </tr>
+                <tr>
+                    <td>DashedLines</td>
+                    <td class="font-monospace"><span class="token property">Boolean</span></td>
+                    <td>Draw the lines with dashes</td>
+                </tr>
+                <tr>
+                    <td>AspectRatio</td>
+                    <td class="font-monospace"><span class="token property">Double</span></td>
+                    <td>Define the width/height ratio of the chart</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</p>
+<p>
+    <div class="card overflow-hidden">
+        <div class="card-body overflow-auto">
+            <table class="table text-nowrap align-middle mb-0 bg-white border">
+                <tr>
+                    <th>Event</th>
+                    <th>Args</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>OnSerieClick</td>
+                    <td class="font-monospace"><span class="token keyword">SerieEventArgs</span></td>
+                    <td>Line click event</td>
+                </tr>
+                <tr>
+                    <td>OnPointClick</td>
+                    <td class="font-monospace"><span class="token keyword">PointEventArgs</span></td>
+                    <td>Point click event</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</p>
+<div class="card">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col col-sm-6 col-lg-4 col-12">
+                <div class="row g-3">
+                    <div class="col-6 col-form-label">Theme</div>
+                    <div class="col-6"><ThemeSelect @bind-Value="@theme" /></div>
+                    <div class="col-6 col-form-label">Palette</div>
+                    <div class="col-6"><PaletteSelect ValueChanged="OnPaletteChange" /></div>
+                    <div class="col-6 col-form-label">Aspect ratio</div>
+                    <div class="col-6">
+                        <select class="form-select" @bind="@aspectratio">
+                            <option value="@AspectRatios.Square">@nameof(AspectRatios.Square)</option>
+                            <option value="@AspectRatios.Higher">@nameof(AspectRatios.Higher)</option>
+                            <option value="@AspectRatios.Vertical">@nameof(AspectRatios.Vertical)</option>
+                            <option value="@AspectRatios.Portrait">@nameof(AspectRatios.Portrait)</option>
+                            <option value="@AspectRatios.Standard">@nameof(AspectRatios.Standard)</option>
+                            <option value="@AspectRatios.Photo">@nameof(AspectRatios.Photo)</option>
+                            <option value="@AspectRatios.Widescreen">@nameof(AspectRatios.Widescreen)</option>
+                            <option value="@AspectRatios.Panoramic">@nameof(AspectRatios.Panoramic)</option>
+                            <option value="@AspectRatios.Ultrawide">@nameof(AspectRatios.Ultrawide)</option>
+                            <option value="@AspectRatios.Extralarge">@nameof(AspectRatios.Extralarge)</option>
+                        </select>
+                    </div>
+                    <div class="col-6">Hide points</div>
+                    <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@hidepoints" /></div></div>
+                    <div class="col-6">Dashed lines</div>
+                    <div class="col-6"><div class="col-6 form-control-lg form-check form-switch form-check-reverse py-0 w-100"><input type="checkbox" class="form-check-input" @bind="@dashedlines" /></div></div>
+                    <div class="col-12">
+                        <SplineChart Model="@model"
+                                     Theme="@theme"
+                                     HidePoints="@hidepoints"
+                                     DashedLines="@dashedlines"
+                                     AspectRatio="@aspectratio" 
+                                     OnPointClick="OnPointClick" 
+                                     OnSerieClick="OnSerieClick"/>
+                    </div>
+                    <div class="col-6"><button type="button" class="btn btn-danger w-100 text-truncate" @onclick="OnChartClear">Clear</button></div>
+                    <div class="col-6"><button type="button" class="btn btn-primary w-100 text-truncate" @onclick="OnSeriesAdd">Add Serie</button></div>
+                </div>
+            </div>
+            <div class="col col-sm-6 col-lg-8 col-12">
+                <div class="h-100 w-100 small border">
+                    <pre class="language-csharp m-0 h-100">
+                        <code>
+ &lt<span class="token tag bold">SplineChart</span> <span class="token property bold">Model</span><span class="token string">="</span>@@model<span class="token string">"</span> 
+        <span class="token property bold">AspectRatio</span><span class="token string">="</span><span class="token class-name">AspectRatios</span>.Square<span class="token string">"</span>
+        <span class="token property bold">HidePoints</span><span class="token string">="</span>@hidepoints<span class="token string">"</span>
+        <span class="token property bold">DashedLines</span><span class="token string">="</span>@dashedlines<span class="token string">"</span>
+        <span class="token property bold">OnPointClick</span><span class="token string">="</span><span class="token function">OnPointClickHandler</span><span class="token string">"</span>
+        <span class="token property bold">OnSerieClick</span><span class="token string">="</span><span class="token function">OnSerieClickHandler</span><span class="token string">"</span>/&gt
+ 
+ @@{
+     <span class="token keyword">private</span> <span class="token property">Cartesiangram</span> model = <span class="token keyword">new</span> <span class="token class-name">Cartesiangram</span>(<span class="token string">"X1"</span>, <span class="token string">"Y1"</span>);
+     model.<span class="token function">ApplyPalette</span>(<span class="token class-name">Palettes</span>.@(nameof(Palettes.Primary)));
+ 
+     <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points1 = <span class="token keyword">new</span>();
+     <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points2 = <span class="token keyword">new</span>();
+     <span class="token class-name">List</span>&lt<span class="token class-name">Datapoint</span>&gt points3 = <span class="token keyword">new</span>();
+ 
+     <span class="token keyword">for</span> (<span class="token variable">int</span> i = 0; i &lt 10; i++)
+     {
+         points1.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = i });
+         points2.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = 2 * i});
+         points3.<span class="token function">Add</span>(<span class="token keyword">new</span> <span class="token class-name">Datapoint</span>(){ X = i, Y = 3 * i});
+     }
+ 
+     model.<span class="token function">AddSerie</span>(<span class="token string">"Line1"</span>, <span class="token class-name">Color</span>.Red, points1);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"Line2"</span>, <span class="token class-name">Color</span>.Blue, points2);
+     model.<span class="token function">AddSerie</span>(<span class="token string">"Line3"</span>, points3); <span class="token comment">//The color is not specified, so it will be chosen from the internal palette of the model</span>
+
+     <span class="token keyword">private</span> <span class="token keyword">void</span> <span class="token function">OnPointClickHandler</span>(<span class="token class-name">PointEventArgs</span> args)
+     {
+        <span class="token class-name">Console</span>.<span>WriteLine</span>(<span class="token string">$"clicked point of serie</span> {args.Serie} <span class="token string">with coordinates</span> ({args.Point.X} | {args.Point.Y})<span class="token string">"</span>);
+     }
+
+     <span class="token keyword">private</span> <span class="token keyword">void</span> <span class="token function">OnSerieClickHandler</span>(<span class="token class-name">SerieEventArgs</span> args)
+     {
+        <span class="token class-name">Console</span>.<span>WriteLine</span>(<span class="token string">$"clicked line</span> {args.Serie}<span class="token string">"</span>);
+     }
+ }
+                        </code>
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

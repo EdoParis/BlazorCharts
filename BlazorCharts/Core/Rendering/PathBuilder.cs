@@ -75,6 +75,27 @@ namespace BlazorGraphs.Core
             return this;
         }
 
+        public PathBuilder Cubic(double c1x, double c1y, double c2x, double c2y, double x, double y)
+        {
+            string_builder.Append('C');
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, c1x);
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, c1y);
+            string_builder.Append(',');
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, c2x);
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, c2y);
+            string_builder.Append(',');
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, x);
+            string_builder.Append(' ');
+            string_builder.AppendFormat(CultureInfo.InvariantCulture, FORMAT, y);
+            string_builder.Append(' ');
+            return this;
+        }
+
         public PathBuilder SmallArcClockwise(double r, double x, double y) => SmallArcClockwise(r, r, x, y, 0);
 
         public PathBuilder SmallArcClockwise(double rx, double ry, double x, double y, double axis_rotation = 0)

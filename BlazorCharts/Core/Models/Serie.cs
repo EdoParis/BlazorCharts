@@ -49,5 +49,21 @@ namespace BlazorGraphs.Core
             ArgumentOutOfRangeException.ThrowIfLessThan(index, 0);
             return data[index];
         }
+
+        public T FirstData()
+        {
+            if (IsEmpty)
+                throw new InvalidOperationException("Empty serie");
+
+            return data[0];
+        }
+
+        public T LastData()
+        {
+            if (IsEmpty)
+                throw new InvalidOperationException("Empty serie");
+
+            return data[Length - 1];
+        }
     }
 }
